@@ -10,7 +10,7 @@ This script reads that "timetable" and plays the video files in the media player
 1. Pick a language with **`--lang=`**
 1. Set (max) quality with **`--quality`**
 1. Choose a streaming channel with **`--channel=`**
-1. Specify a program to play the streams (see *Programs/Examples*)
+1. Specify a program to play the streams (see *[Programs/Examples](#examples)*)
 
 **Channels:**
 * OurStudio (default)
@@ -48,9 +48,9 @@ If you have maximum bad luck, or fast forward some of the videos, the last video
 
 ### Syncing
 
-If you want the playback to be in sync with the web version, use `%s` in the arguments of the program. `%s` will be replaced by the starting position in seconds for the first video. Confusing? See *Examples* below.
+If you want the playback to be in sync with the web version, use `%s` in the arguments of the program. `%s` will be replaced by the starting position in seconds for the first video. (Confusing? See *Examples* below)
 
-This means that the program will be run twice - first with *one* video where `%s` seconds are skipped, and next with the rest of the videos and `%s` set to 0. This also requires that the program exits when all videos are played (see *Restarting*)
+This means that the program will be run twice - first with *one* video where `%s` seconds are skipped, and next with the rest of the videos and `%s` set to 0. This also requires that the program exits when all videos are played (see *Restarting* above)
 
 If you want to write a litteral `%s`, use `%%s`. Note that all double `%%` will be replaced by single `%`.
 
