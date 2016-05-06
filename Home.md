@@ -3,9 +3,9 @@ JW scripts are a set of bash scripts to ease access to content at jw.org when us
 - [[Installation]]
 
 ##### JW Broadcasting:
-- [[jwb-index]] - Download or index videos
-- [[jwb-stream]] - Play the "livestream" with a media player
-- [[jwb-rpi]] - Download videos and play them, like the livestream
+- [[jwb-index]] - Index and/or download videos
+- [[jwb-stream]] - Play a "streaming channel" with a media player
+- [[jwb-rpi]] - Download videos and play them, like a local "streaming channel"
 
 ##### New World Translation of the Holy Scriptures:
-- [[nwt-index]] - Download or index sound recordings
+- [[nwt-index]] - Index and/or download recordings
