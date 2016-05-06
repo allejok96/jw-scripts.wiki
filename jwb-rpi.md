@@ -30,7 +30,7 @@ Boot it, login, and install the required software
 
 Download the JW scripts
 
-    git clone https://github.com/allejok96/jw-scripts
+    git clone https://github.com/allejok96/jw-scripts.git
     cd jw-scripts
 
 Tweak the configuration (at least comment out `unconfigured=1`)
