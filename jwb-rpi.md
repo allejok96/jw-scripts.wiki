@@ -1,4 +1,4 @@
-This script can turn a Raspberry Pi into a 24-7 JW Broadcasting TV station.
+This script can turn a Raspberry Pi into a 24-7 JW Broadcasting "TV station".
 
 * Videos is played randomly in a loop
 * New videos get downloaded regularly
