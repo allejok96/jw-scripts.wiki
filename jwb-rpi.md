@@ -26,7 +26,8 @@ Prepare your Raspberry Pi - connect it to the internet and a monitor, and plug i
 
 Boot it, login, and install the required software
 
-    sudo apt-get install omxplayer git curl
+    sudo apt-get update
+    sudo apt-get install omxplayer git
 
 Download the JW scripts
 
