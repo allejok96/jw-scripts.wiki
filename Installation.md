@@ -1,3 +1,8 @@
+First, get the scripts
+
+    git clone https://github.com/allejok96/jw-scripts.git
+    cd jw-scripts
+
 If you simply want to install all scripts to `/usr/local` do:
 
     sudo ./install.sh
