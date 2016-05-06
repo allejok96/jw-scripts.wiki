@@ -64,7 +64,7 @@ Here are some examples of common media players (synced with the web version)
 
 **VLC**
 
-    jwb-index -- vlc --play-and-exit --start-time=%s
+    jwb-stream -- vlc --play-and-exit --start-time=%s
 
 **Omxplayer** (Raspberry Pi)
 
