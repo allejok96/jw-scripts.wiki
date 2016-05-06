@@ -18,7 +18,7 @@ Create playlists that can be played on phones, for all bible books:
 
 Pick a mode with `--mode=`.
 
-Currently there are four modes for saving the indexed data. You can read more about these modes [[here|jwb-index]].
+Currently there are four modes for saving the indexed data. You can read more about these modes [[here|jwb-index#modes]].
 
 * `m3u` - Works with Kodi, creates a playlist hierarchy
 * `m3ucompat` - Works with most players (like phones), creates multiple playlists
