@@ -12,4 +12,7 @@ You don't need to install the scripts system wide to run them, as long as the `s
 **Requirements:**
 * GNU sed
 * curl or wget
-* realpath (included in *coreutils* in some distros)
+* realpath (separate package in some distros)
+* virtually any "non-FAT" filesystem, if you want Plex support
+
+*Have you got some of these scripts working under Windows/Cygwin? Then please let me know.*
