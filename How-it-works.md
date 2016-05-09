@@ -13,13 +13,15 @@ Short answer: Yes. The terms states:
 
 > https://www.jw.org/en/terms-of-use/ (2016-05-08)
 
-There is only one thing that could be a problem, and that is the *automatic downloading of all videos*. The terms says nothing about this particular feature, but used carelessly by many people it could create an unnecessary amount of traffic to the jw.org servers. That is why I have set a default download speed limit.
-
 **But what about those JSON files you are talking about? Isn't that data extraction?**
 
 The JSON filesy are used to feed information to the JW broadcasting wesite or parts of the jw.org website. I haven't done any research, but they seem to be used by the JW Library app and the Roku app too. They are a one-stop place to change all these apps and websites.
 
 The JW script use these files in the same (but way more innefficient) way that the sites and apps would.
+
+### Batch downloading
+
+There is only one thing that could be a problem, and that is the *automatic downloading of all videos*. The terms says nothing about this particular feature, but used carelessly by many people it could create an unnecessary amount of traffic to the jw.org servers. That is why I have set a default download speed limit.
 
 ### Here's for all you technical folks!
 
