@@ -15,9 +15,9 @@ Short answer: Yes. The terms states:
 
 **But what about those JSON files you are talking about? Isn't that data extraction?**
 
-The JSON filesy are used to feed information to the JW broadcasting wesite or parts of the jw.org website. I haven't done any research, but they seem to be used by the JW Library app and the Roku app too. They are a one-stop place to change all these apps and websites.
+The JSON files are used to feed information to the JW broadcasting website, the Roku app and parts of the jw.org website. They are a one-stop place to change what's shown in these apps and websites.
 
-The JW script use these files in the same (but way more innefficient) way that the sites and apps would.
+The JW script uses these files in the same (but way more innefficient) way that the sites and apps would.
 
 ### Batch downloading
 
