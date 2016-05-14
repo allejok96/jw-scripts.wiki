@@ -1,12 +1,10 @@
-This script can turn a Raspberry Pi into a 24-7 JW Broadcasting "TV station".
+This script can turn a Linux rig into a 24-7 JW Broadcasting "TV station".
 
 * Videos is played randomly in a loop
 * New videos get downloaded regularly
 * Position is saved when stopping and resumed next time
 * When disk space limit is reached, old videos get deleted
 * Videos belonging to preferred categories get kept longer
-
-Naturally it can be used on any Linux box, but this guide is written for a Raspberry Pi.
 
 ## Configuration
 
@@ -15,6 +13,10 @@ All configuration is done inside the script, and is pretty self-explanatory.
 *As the message there says, the script is not fool-proof and won't correct any mistakes you do in the configuration. Don't leave variables empty or set them to invalid values - I have no idea what could happen, and I'm to lazy to find out.*
 
 ## Installation and preparation
+
+This guide is written for a Raspberry Pi, but naturally this can be used on any Linux box. If you're not using a Pi, you'll have to change the line starting with `omxplayer` to another media player.
+
+---
 
 Install your distro of choice to a SD-card. A lite version of [Raspbian](https://www.raspberrypi.org/downloads/raspbian/) is a good choice :)
 
