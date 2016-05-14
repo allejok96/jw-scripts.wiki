@@ -72,3 +72,37 @@ You probably want to download all videos from your *preferred categories*, this 
 Now you should have your own JW Broadcasting TV station. Reboot it and see if it works!
 
     reboot
+
+## Certificate chain bug
+
+As of 2016-05-14 there is a [bug](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=812488) in Debian/Raspbian which causes HTTPS connections to certain sites to fail.
+
+```
+$ jwb-index --download
+...
+Downloading: jwb_s-Sub_E_201605_01_r720P.mp4
+Failed to download file
+...
+
+$ curl https://tv.jw.org
+curl: (60) SSL certificate problem: unable to get local issuer certificate
+...
+```
+
+`wget` doesn't seem to have this problem, so a quick fix would be to force `jwb-rpi` to use `wget`.
+
+```
+export hascurl=0
+jwb-rpi
+```
+
+If you want to solve this problem system wide, you could downgrade the `ca-certificates` package to an older, working version [ [1] ](https://github.com/4commerce-technologies-AG/meteor/issues/37).
+
+```
+wget http://ftp.us.debian.org/debian/pool/main/c/ca-certificates/ca-certificates_20130119+deb7u1_all.deb
+# Make sure package has downloaded correctly before running following
+sudo dpkg -P --force-all ca-certificates
+sudo dpkg -i ca-certificates_20130119+deb7u1_all.deb
+```
+
+
