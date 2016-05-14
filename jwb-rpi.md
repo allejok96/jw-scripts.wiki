@@ -16,10 +16,6 @@ All configuration is done inside the script, and is pretty self-explanatory.
 
 ## Installation and preparation
 
-*Note: I haven't tested this out on an actual Pi yet, so there might be some misstakes*
-
----
-
 Install your distro of choice to a SD-card. A lite version of [Raspbian](https://www.raspberrypi.org/downloads/raspbian/) is a good choice :)
 
 Maybe add a partition on the SD-card for storing the videos, before you plug it into the Pi... Or add some external storage.
