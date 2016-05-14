@@ -59,6 +59,9 @@ Description=JW Broadcasting player
 ExecStart=/usr/local/bin/jwb-rpi
 # Your username here
 User=pi
+StandardOutput=tty
+StandardError=journal
+Restart=always
 
 [Install]
 WantedBy=multi-user.target
