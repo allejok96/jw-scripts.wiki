@@ -22,9 +22,11 @@ All configuration is done inside the script, and is pretty self-explanatory.
 
 Install your distro of choice to a SD-card. A lite version of [Raspbian](https://www.raspberrypi.org/downloads/raspbian/) is a good choice :)
 
-Prepare your Raspberry Pi - connect it to the internet and a monitor, and plug in the SD-card.
+Maybe add a partition on the SD-card for storing the videos, before you plug it into the Pi... Or add some external storage.
 
-Boot it, login, and install the required software
+Boot the Pi and login. User: `pi` Password: `raspberry` Hostname: `raspberrypi` (if you are SSH'ing)
+
+Install the required software
 
     sudo apt-get update
     sudo apt-get install omxplayer git
@@ -55,7 +57,8 @@ Description=JW Broadcasting player
 
 [Service]
 ExecStart=/usr/local/bin/jwb-rpi
-User=USERNAME
+# Your username here
+User=pi
 
 [Install]
 WantedBy=multi-user.target
@@ -65,7 +68,7 @@ Enable the service
 
     sudo systemctl enable jwb-rpi
 
-You probably want to download all videos from your *preferred categories*, this might take a while
+You probably want to download *all* videos from your "preferred categories" (this might take a while)
 
     jwb-rpi --firsttime
 
@@ -91,18 +94,18 @@ curl: (60) SSL certificate problem: unable to get local issuer certificate
 
 `wget` doesn't seem to have this problem, so a quick fix would be to force `jwb-rpi` to use `wget`.
 
-```
-export hascurl=0
-jwb-rpi
-```
+    export hascurl=0
+    jwb-rpi
+
+and in `jwb-rpi.service`:
+
+    [Service]
+    Environment=hascurl=0
+    ...
 
 If you want to solve this problem system wide, you could downgrade the `ca-certificates` package to an older, working version [ [1] ](https://github.com/4commerce-technologies-AG/meteor/issues/37).
 
-```
-wget http://ftp.us.debian.org/debian/pool/main/c/ca-certificates/ca-certificates_20130119+deb7u1_all.deb
-# Make sure package has downloaded correctly before running following
-sudo dpkg -P --force-all ca-certificates
-sudo dpkg -i ca-certificates_20130119+deb7u1_all.deb
-```
-
-
+    wget http://ftp.us.debian.org/debian/pool/main/c/ca-certificates/ca-certificates_20130119+deb7u1_all.deb
+    # Make sure package has downloaded correctly before running following
+    sudo dpkg -P --force-all ca-certificates
+    sudo dpkg -i ca-certificates_20130119+deb7u1_all.deb
