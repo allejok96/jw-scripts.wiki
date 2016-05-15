@@ -10,7 +10,7 @@ This script can turn a Linux rig into a 24-7 JW Broadcasting "TV station".
 
 All configuration is done inside the script, and is pretty self-explanatory.
 
-*As the message there says, the script is not fool-proof and won't correct any mistakes you do in the configuration. Don't leave variables empty or set them to invalid values - I have no idea what could happen, and I'm to lazy to find out.*
+*As the message there says, the configuration is not fool-proof. Setting variables to invalid values can cause the script to malfunction in weird ways - and I'm to lazy to find out what could happen.*
 
 ## Installation and preparation
 
@@ -42,34 +42,11 @@ Install the scripts
 
     sudo ./install.sh
 
-Create a systemd service to start jwb-rpi at boot
-
-    sudo nano /etc/systemd/system/jwb-rpi.service
-
-and put this in the file:
-
-```
-[Unit]
-After=network.target
-Description=JW Broadcasting player
-
-[Service]
-ExecStart=/usr/local/bin/jwb-rpi
-# Your username here
-User=pi
-StandardOutput=tty
-StandardError=journal
-Restart=always
-
-[Install]
-WantedBy=multi-user.target
-```
-
 Enable the service
 
     sudo systemctl enable jwb-rpi
 
-You probably want to download *all* videos from your "preferred categories" (this might take a while)
+You probably want to download *all*  your "preferred" videos (this might take a while)
 
     jwb-rpi --firsttime
 
@@ -93,16 +70,9 @@ curl: (60) SSL certificate problem: unable to get local issuer certificate
 ...
 ```
 
-`wget` doesn't seem to have this problem, so a quick fix would be to force `jwb-rpi` to use `wget`.
+A quick fix is to force `jwb-rpi` to use `wget`. Enable this in the configuration:
 
     export hascurl=0
-    jwb-rpi
-
-and in `jwb-rpi.service`:
-
-    [Service]
-    Environment=hascurl=0
-    ...
 
 If you want to solve this problem system wide, you could downgrade the `ca-certificates` package to an older, working version [ [1] ](https://github.com/4commerce-technologies-AG/meteor/issues/37).
 
