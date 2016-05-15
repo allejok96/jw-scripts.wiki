@@ -6,8 +6,8 @@ Index videos at tv.jw.org and optionally download them
 1. Pick a language with **`--lang=`**.
 1. Choose a (maximum) quality with **`--quality=`**. 240, 360, 480, 720 are available.
 1. Normally subtitled videos are preferred over un-subtitled. You can revert this by using **`--no-subs`**.
-1. Select an indexing mode with **`--mode=`** (see *Modes* below).
-1. Optionally enable downloading with **`--download`** (see *Downloading* below).
+1. Select an indexing mode with **`--mode=`** (see [*Modes*](#modes) below).
+1. Optionally enable downloading with **`--download`** (see [*Downloading*](#downloading) below).
 
 **Example:**
 
@@ -59,13 +59,17 @@ If you add the **`--download`** flag, all videos will be downloaded to the `jwb-
 
 Every video is checked against a checksum (if provided) and corrupted videos gets deleted. Note that the videos won't get re-downloaded until the next time you run `jwb-index`.
 
+The download speed is by default throttled to 1 megabyte/s to not use up the JW servers bandwidth. You can change this via the flag **`--limit-rate`**.
+
+If you constantly get `Failed to download file`, but you can ping tv.jw.org, see *[[Certificate chain bug|jwb-rpi#certificate-chain-bug]]*.
+
 ## Scheduling
 
 If you are using `jwb-index` in combination with Plex or Kodi, you probably want the latest videos when they get released. To do a quick update, you can use the **`--latest`** flag. You could add this to your crontab to update every hour:
 
     0 * * * * jwb-index --latest /path/to/playlist/dir
 
-Of course you will have to add all the other options that you want, like language (see *Quick start*).
+Of course you will have to add all the other options that you want, like language (see [*Quick start*](#quick-start) above).
 
 Using the `--latest` flag places the latest videos in their corresponding categories in the hierarchy. This isn't the case when using the `m3ucompat` mode. In that case a playlist called `LatestVideos.m3u` will be created.
 
