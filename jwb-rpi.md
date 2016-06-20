@@ -29,18 +29,15 @@ Install the required software
     sudo apt-get update
     sudo apt-get install omxplayer git
 
-Download the JW scripts
+Download and install the JW scripts
 
     git clone https://github.com/allejok96/jw-scripts.git
     cd jw-scripts
+    sudo ./install.sh
 
 Tweak the configuration (at least comment out `unconfigured=1`)
 
-    nano jwb-rpi
-
-Install the scripts
-
-    sudo ./install.sh
+    sudo nano /etc/jwb-rpi.conf
 
 Enable the service
 
