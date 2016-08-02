@@ -17,7 +17,7 @@ Short answer: Yes. The terms states:
 
 The JSON files are used to feed information to the JW broadcasting website, the Roku app and parts of the jw.org website. They are a one-stop place to change what's shown in these apps and websites.
 
-The JW script uses these files in the same (but way more innefficient) way that the sites and apps would.
+The JW script uses these files in the same (but more inefficient) way that the sites and apps would.
 
 ### Batch downloading
 
