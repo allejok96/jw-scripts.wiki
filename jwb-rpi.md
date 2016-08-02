@@ -14,7 +14,7 @@ All configuration is done inside the script, and is pretty self-explanatory.
 
 ## Installation and preparation
 
-This guide is written for a Raspberry Pi, but naturally this can be used on any Linux box. If you're not using a Pi, you'll have to change the line starting with `omxplayer` to another media player.
+This guide is written for a Raspberry Pi, but naturally this can be used on any Linux box. If you're not using a Pi, you'll have to change the line starting with `omxplayer` in the config file to another media player.
 
 ---
 
