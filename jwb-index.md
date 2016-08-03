@@ -57,7 +57,7 @@ The codenames can be used with `--category=` to only parse that category and its
 
 ### html
 
-**Generate HTML files, can be useful on phones**
+**Generate HTML files**
 
 This mode generates a HTML file containing the links to the media. This can be useful for many things, but one thing I use it for is to index the bible recordings (see [[nwt-index]]) and put the list in my phone. When I want to download a chapter, I click the link - much quicker than browsing the website.
 
