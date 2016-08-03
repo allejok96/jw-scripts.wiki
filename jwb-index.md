@@ -47,7 +47,9 @@ This mode was made for Plex, since Plex does not support direct playback of onli
 
 **Just output URLs**
 
-This mode simply outputs the video URLs on stdout. No files playlists are saved. The output can be piped into another command. If you only want to see the codenames of all categories, do:
+This mode simply outputs the video URLs on stdout. No files playlists are saved. The output can be piped into another command. 
+
+If you only want to see the *codenames* of all categories, do:
 
     jwb-index --mode=urllist >/dev/null
 
