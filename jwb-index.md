@@ -53,6 +53,12 @@ This mode simply outputs the video URLs on stdout. No files playlists are saved.
 
 The codenames can be used with `--category=` to only parse that category and its subcategories.
 
+### html
+
+**Generate HTML files, can be useful on phones**
+
+This mode generates a HTML file containing the links to the media. This can be useful for many things, but one thing I use it for is to index the bible recordings and put the list in my phone. When I want to download a chapter, I click the link - much quicker than browsing the website.
+
 ## Downloading
 
 If you add the **`--download`** flag, all videos will be downloaded to the `jwb-LANGCODE` subdirectory, and the created playlists will reference to the downloaded file instead of the streaming URL. If a file is downloaded already, it will be used.
