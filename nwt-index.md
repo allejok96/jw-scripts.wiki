@@ -18,13 +18,13 @@ Create playlists of all bible books, that can be played on phones:
 
 Pick a mode with `--mode=`.
 
-Currently there are four modes for saving the indexed data. You can read more about these modes [[here|jwb-index#modes]].
+Currently there are four modes for saving the indexed data. Click on them to get more info.
 
-* `m3u` - Works with Kodi, creates a playlist hierarchy
-* `m3ucompat` - Works with most players (like phones), creates multiple playlists
-* `filesystem` - Works with Plex (on a Unix system) when download is enabled
-* `urllist` - Only output links to the MP3 files
-* `html` - Generate HTML pages
+* **[[m3u|jwb-index#m3u]]** - Works with Kodi, creates a playlist hierarchy
+* **[[m3ucompat|jwb-index#m3ucompat]]** - Works with most players (like phones), creates multiple playlists
+* **[[filesystem|jwb-index#filesystem]]** - Works with Plex (on a Unix system) when download is enabled
+* **[[urllist|jwb-index#urllist]]** - Only output links to the MP3 files
+* **[[html|jwb-index#html]]** - Generate HTML pages
 
 ## Publications
 
