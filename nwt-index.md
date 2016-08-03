@@ -24,6 +24,7 @@ Currently there are four modes for saving the indexed data. You can read more ab
 * `m3ucompat` - Works with most players (like phones), creates multiple playlists
 * `filesystem` - Works with Plex (on a Unix system) when download is enabled
 * `urllist` - Only output links to the MP3 files
+* `html` - Generate HTML pages
 
 ## Publications
 
