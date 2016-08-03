@@ -10,7 +10,7 @@ This script reads that "timetable" and plays the video files in the media player
 1. Pick a language with **`--lang=`**
 1. Set (max) quality with **`--quality`**
 1. Choose a streaming channel with **`--channel=`**
-1. Specify a program to play the streams (see *[Programs/Examples](#examples)*)
+1. Specify a program to play the streams (see examples below)
 
 **Channels:**
 * OurStudio (default)
@@ -28,45 +28,23 @@ This script reads that "timetable" and plays the video files in the media player
 
 ## Programs
 
-If you want to play the streams with mplayer, you would do:
+URLs gets fed as arguments to the program you specify. If you want to play the stream with VLC, you would do:
 
-    jwb-stream -- mplayer
+    jwb-stream -- vlc
 
-The video URLs will be appended as arguemnts to mplayer.
-
-(The double dashes tells `jwb-stream` that the rest of the arguments are for `mplayer`)
-
-### Restarting
-
-The videos in the "channel guide" / "timetable" lasts about 1.5 hours. If you want to continue to play the "streaming channel", use **`--forever`**. This will download the timetable again, when the program has finished, and restart the program with new videos.
-
-This requires that the program exits when all videos has been played. VLC does not do that, unless you tell it to:
+The command above lasts about 1.5 hours. Use **`--forever`** to automatically restart the player with new videos. This requires the player to exit when playback is done. VLC does not do that, unless you tell it to:
 
     jwb-stream --forever -- vlc --play-and-exit
 
-If you have maximum bad luck, or fast forward some of the videos, the last videos may get repeated when the program restarts, since they haven't finished on the web version.
-
-### Syncing
-
-If you want the playback to be in sync with the web version, use `%s` in the arguments of the program. `%s` will be replaced by the starting position in seconds for the first video. (Confusing? See *Examples* below)
-
-This means that the program will be run twice - first with *one* video where `%s` seconds are skipped, and next with the rest of the videos and `%s` set to 0. This also requires that the program exits when all videos are played (see *Restarting* above)
-
-If you want to write a litteral `%s`, use `%%s`. Note that all double `%%` will be replaced by single `%`.
-
-### Examples
-
-Here are some examples of common media players (synced with the web version)
-
-**mpv**
-
-    jwb-stream -- mpv --start=%s
-
-**VLC**
+If you want the playback to be in sync with the online stream, use `%s` in the arguments. `%s` will be replaced by the starting position in seconds (on the first video). This also requires the player to exit when playback is done.
 
     jwb-stream -- vlc --play-and-exit --start-time=%s
 
-**Omxplayer** (Raspberry Pi)
+If you want to write a literal `%s`, use `%%s`. Note that all double `%%` will be replaced by single `%`.
+
+Other examples:
+
+    jwb-stream -- mpv --start=%s
 
     jwb-stream -- omxplayer --pos %s
 
