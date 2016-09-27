@@ -35,7 +35,7 @@ Download and install the JW scripts
     cd jw-scripts
     sudo ./install.sh
 
-Tweak the configuration (at least comment out `unconfigured=1`)
+Tweak the configuration
 
     sudo nano /etc/jwb-rpi.conf
 
