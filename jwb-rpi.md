@@ -2,9 +2,9 @@ This script can turn a Linux rig into a 24-7 JW Broadcasting "TV station".
 
 * Videos is played randomly in a loop
 * New videos get downloaded regularly
-* Position is saved when stopping and resumed next time
-* When disk space limit is reached, old videos get deleted
-* Videos belonging to preferred categories get kept longer
+* Resumes playback when restarting
+* Old videos get deleted when disk space is low
+* Videos belonging to selected categories is kept longer
 
 ## Configuration
 
@@ -41,39 +41,12 @@ Tweak the configuration (at least comment out `unconfigured=1`)
 
 Enable the service
 
-    sudo systemctl enable jwb-rpi
+    sudo systemctl enable jwb-rpi jwb-rpi-downloader
 
-You probably want to download *all*  your "preferred" videos (this might take a while)
+If you selected some categories with `keep_categories` you can run this command to download all videos from them. This might take a while. If you didn't select any categories, all videos - yes *ALL* - will be downloaded.
 
-    jwb-rpi --firsttime
+    jwb-rpi-downloader
 
 Now you should have your own JW Broadcasting TV station. Reboot it and see if it works!
 
     reboot
-
-## Certificate chain bug
-
-As of 2016-05-14 there is a [bug](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=812488) in Debian/Raspbian which causes HTTPS connections to certain sites to fail.
-
-```
-$ jwb-index --download
-...
-Downloading: jwb_s-Sub_E_201605_01_r720P.mp4
-Failed to download file
-...
-
-$ curl https://tv.jw.org
-curl: (60) SSL certificate problem: unable to get local issuer certificate
-...
-```
-
-A quick fix is to force `jwb-rpi` to use `wget`. Enable this in the configuration:
-
-    export hascurl=0
-
-If you want to solve this problem system wide, you could downgrade the `ca-certificates` package to an older, working version [ [1] ](https://github.com/4commerce-technologies-AG/meteor/issues/37).
-
-    wget http://ftp.us.debian.org/debian/pool/main/c/ca-certificates/ca-certificates_20130119+deb7u1_all.deb
-    # Make sure package has downloaded correctly before running following
-    sudo dpkg -P --force-all ca-certificates
-    sudo dpkg -i ca-certificates_20130119+deb7u1_all.deb
