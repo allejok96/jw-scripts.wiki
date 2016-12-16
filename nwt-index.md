@@ -1,35 +1,31 @@
-Index sound recordings of the New World Translation from jw.org
+Download or index sound recordings of publications from JW.ORG
 
-## Quick start
+## Examples
 
-1. Display available languages with **`--list-langs`**.
-1. Pick a language with **`--lang=`**.
-1. Pick a publication with **`--pub=`**.
-1. Select an indexing mode with **`--mode=`** (see *Modes* below).
-1. Optionally download the recordings with **`--download`**.
+Create a playlist of the Bible that can be used in Kodi
 
-**Example:**
+    nwt-index --mode m3u
 
-Create playlists of all bible books, that can be played on phones:
+Create playlists of all bible books (so you can play them on your phone)
 
     nwt-index --mode=m3ucompat --silver ~/playlists
 
-## Modes
+Generate a HTML file with links to the bible recordings (so you quickly can download a chapter to your phone)
 
-Pick a mode with `--mode=`.
+    nwt-index --mode html --silver
 
-Currently there are four modes for saving the indexed data. Click on them to get more info.
+Download the Swedish recordings of "God's Kingdom Rules"
 
-* **[[m3u|jwb-index#m3u]]** - Works with Kodi, creates a playlist hierarchy
-* **[[m3ucompat|jwb-index#m3ucompat]]** - Works with most players (like phones), creates multiple playlists
-* **[[filesystem|jwb-index#filesystem]]** - Works with Plex (on a Unix system) when download is enabled
-* **[[urllist|jwb-index#urllist]]** - Only output links to the MP3 files
-* **[[html|jwb-index#html]]** - Generate HTML pages
+    nwt-index --mode urllist --pub kr --lang Z --download
 
 ## Publications
 
 The default publication is the "old" New World Translation. The `--silver` flag sets the publication to the revised edition. 
 
-You can pick a custom publication with `--pub=CODNAME`. The codename is usually found inside the cover in the printed publication or up in the corner when opening the publication in WOL. Do not append the language at the end of the codename.
+You can pick a custom publication with `--pub=CODNAME`. The codename is usually found inside the cover on the printed publication or in the upper corner in WOL. Do not append the language at the end of the codename.
 
-Note: Codenames for the Watchtower or Awake! are written `w20120915` or `g201602`.
+Codenames for the Watchtower and Awake! are written like `w20120915` and `g201602`.
+
+## Modes
+
+See [[jwb-index|jwb-index#modes]]. The only difference is that `jwb-index` handles video files instead of audio files like `nwt-index` does.
