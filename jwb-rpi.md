@@ -1,16 +1,10 @@
-This script can turn a Linux rig into a 24-7 JW Broadcasting "TV station".
+### This script turns a Linux rig into a JW Broadcasting "TV channel". This is *not* for your Plex server. Rather this is used *instead* of Plex.
 
-* Videos is played randomly in a loop
+* Videos are played randomly in a loop
 * New videos get downloaded regularly
 * Resumes playback when restarting
 * Old videos get deleted when disk space is low
-* Videos belonging to selected categories is kept longer
-
-## Configuration
-
-All configuration is done inside the script, and is pretty self-explanatory.
-
-*As the message there says, the configuration is not fool-proof. Setting variables to invalid values can cause the script to malfunction in weird ways - and I'm to lazy to find out what could happen.*
+* Videos belonging to selected categories are kept longer
 
 ## Installation and preparation
 
@@ -21,6 +15,8 @@ This guide is written for a Raspberry Pi, but naturally this can be used on any 
 Install your distro of choice to a SD-card. A lite version of [Raspbian](https://www.raspberrypi.org/downloads/raspbian/) is a good choice :)
 
 Maybe add a partition on the SD-card for storing the videos, before you plug it into the Pi... Or add some external storage.
+
+If you don't have the Pi connected to a keyboard and are planing on using SSH, create a file in the boot partition called `ssh`.
 
 Boot the Pi and login. User: `pi` Password: `raspberry` Hostname: `raspberrypi` (if you are SSH'ing)
 
@@ -34,6 +30,12 @@ Download and install the JW scripts
     git clone https://github.com/allejok96/jw-scripts.git
     cd jw-scripts
     sudo ./install.sh
+
+## Configuration
+
+The configuration file is pretty self-explanatory.
+
+*As the message in the file says, the configuration is not fool-proof. Setting variables to invalid values can cause the script to malfunction in weird ways - and I'm to lazy to find out what could happen.*
 
 Tweak the configuration
 
