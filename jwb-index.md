@@ -10,7 +10,7 @@ Download the latest Swedish medium quality videos
 
     jwb-index --mode filesystem --download --latest --lang=Z --quality=480
 
-Create a playlist that can be used to play videos in Kodi (don't do it, use the add-on)
+Create a playlist that can be used to play videos in Kodi (don't do it, use the [add-on](http://ca0abinary.github.io/plugin.video.jwtv-unofficial/))
 
     jwb-index --mode m3u
 
