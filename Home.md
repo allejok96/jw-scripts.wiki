@@ -1,5 +1,3 @@
-JW scripts are a set of bash scripts to ease access to content at jw.org when using a HTPC or a smartphone.
-
 **General:**
 * [[Installation and requirements|Installation]]
 * [[How it works]] - Technical and legal stuff
