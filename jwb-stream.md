@@ -6,7 +6,6 @@ This script reads that "timetable" and plays the video files in the media player
 
 ## Common options
 
-1. Show language codes with **`--list-langs`**
 1. Pick a language with **`--lang=`**
 1. Set (max) quality with **`--quality`**
 1. Choose a streaming channel with **`--channel=`**
@@ -30,17 +29,11 @@ This script reads that "timetable" and plays the video files in the media player
 
 URLs gets fed as arguments to the program you specify. If you want to play the stream with VLC, you would do:
 
-    jwb-stream -- vlc
+    jwb-stream -- vlc --play-and-exit
 
-The command above lasts about 1.5 hours. Use **`--forever`** to automatically restart the player with new videos. This requires the player to exit when playback is done. VLC does not do that, unless you tell it to:
-
-    jwb-stream --forever -- vlc --play-and-exit
-
-If you want the playback to be in sync with the online stream, use `%s` in the arguments. `%s` will be replaced by the starting position in seconds (on the first video). This also requires the player to exit when playback is done.
+If you want the playback to be in sync with the online stream, use `%s` in the arguments. `%s` will be replaced by the starting position in seconds (on the first video).
 
     jwb-stream -- vlc --play-and-exit --start-time=%s
-
-If you want to write a literal `%s`, use `%%s`. Note that all double `%%` will be replaced by single `%`.
 
 Other examples:
 
