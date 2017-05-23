@@ -48,7 +48,8 @@ The size and checksums (if any) of the videos are verified and corrupted videos 
 
 The download speed is by default throttled to 1 megabyte/s to not use up the JW servers bandwidth. You can change this via the flag `--limit-rate`.
 
-## Scheduling
+## ~~Scheduling~~
+### This section does not work anymore
 
 If you are using `jwb-index` in combination with Plex, you probably want the latest videos when they get released. To do a quick update, use the `--latest` flag. This will only check the category called "Latest Videos", but the videos found will be added to their "correct" categories.
 
