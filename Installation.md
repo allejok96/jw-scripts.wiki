@@ -5,12 +5,8 @@ First, get the scripts
 
 Now you can run them directly from that directory, or install them system wide:
 
-    sudo ./install.sh
+    sudo python setup.py install
 
 ### Requirements
-* GNU sed
-* curl or wget
-* realpath (separate package in some distros)
-* a filesystem supporting symlinks for saving videos (Plex support)
 
-*Have you got some of these scripts working under Windows/Cygwin? Then please let me know.*
+*... under construction*
