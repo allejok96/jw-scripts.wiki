@@ -1,4 +1,8 @@
-### This script turns a Linux rig into a JW Broadcasting "TV channel". This is *not* for your Plex server. Rather this is used *instead* of Plex.
+### This script is not ported to Python at the moment. The old version can still be found at allejok96/jw-scripts.old
+
+---
+
+This script turns a Linux rig into a JW Broadcasting "TV channel". This is *not* for your Plex server. Rather this is used *instead* of Plex.
 
 * Videos are played randomly in a loop
 * New videos get downloaded regularly
