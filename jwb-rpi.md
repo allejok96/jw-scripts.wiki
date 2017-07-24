@@ -1,18 +1,13 @@
-### This script is not ported to Python at the moment. The old version can still be found at allejok96/jw-scripts.old
-
----
-
 This script turns a Linux rig into a JW Broadcasting "TV channel". This is *not* for your Plex server. Rather this is used *instead* of Plex.
 
 * Videos are played randomly in a loop
-* New videos get downloaded regularly
 * Resumes playback when restarting
-* Old videos get deleted when disk space is low
-* Videos belonging to selected categories are kept longer
+* New videos get downloaded regularly (jwb-index)
+* Old videos get deleted when disk space is low (jwb-index)
 
 ## Installation and preparation
 
-This guide is written for a Raspberry Pi, but naturally this can be used on any Linux box. If you're not using a Pi, you'll have to change the line starting with `omxplayer` in the config file to another media player.
+This guide is written for a Raspberry Pi, but naturally this can be used on any Linux box. If you're not using a Pi, you'll have to include another media player at the end of the `jwb-rpi` command  (see [jwb-stream](https://github.com/allejok96/jw-scripts/wiki/jwb-stream#examples) for examples).
 
 ---
 
@@ -27,32 +22,55 @@ Boot the Pi and login. User: `pi` Password: `raspberry` Hostname: `raspberrypi` 
 Install the required software
 
     sudo apt-get update
-    sudo apt-get install omxplayer git
+    sudo apt-get install omxplayer git python3 python3-setuptools curl
 
 Download and install the JW scripts
 
     git clone https://github.com/allejok96/jw-scripts.git
     cd jw-scripts
-    sudo ./install.sh
+    sudo python3 setup.py install
 
-## Configuration
+Now you can start to fill up the collection of videos:
 
-The configuration file is pretty self-explanatory.
+    jwb-index --since 2017-01-01 --free 100 --download --limit-rate 0 /home/pi/jwb
 
-*As the message in the file says, the configuration is not fool-proof. Setting variables to invalid values can cause the script to malfunction in weird ways - and I'm to lazy to find out what could happen.*
+## Service units
 
-Tweak the configuration
+We need to create three systemd units. Customize the options to fit your needs.
 
-    sudo nano /etc/jwb-rpi.conf
+**`/etc/systemd/system/jwb-index.service`**
 
-Enable the service
+    [Unit]
+    Description=Download the latest JW videos
 
-    sudo systemctl enable jwb-rpi jwb-rpi-downloader
+    [Service]
+    ExecStart=/usr/bin/jwb-index --latest --download --free 100 /home/pi/jwb
+    User=pi
 
-If you selected some categories with `keep_categories` you can run this command to download all videos from them. This might take a while. If you didn't select any categories, all videos - yes *ALL* - will be downloaded.
+    [Install]
+    WantedBy=multi-user.target
 
-    jwb-rpi-downloader
+**`/etc/systemd/system/jwb-index.timer`**
 
-Now you should have your own JW Broadcasting TV station. Reboot it and see if it works!
+    [Timer]
+    OnCalendar=08:00
 
-    reboot
+
+**`/etc/systemd/system/jwb-rpi.service`**
+
+    [Unit]
+    Description=Play JW videos
+
+    [Service]
+    ExecStart=/usr/bin/jwb-rpi /home/pi/jwb
+    User=pi
+
+    [Install]
+    WantedBy=multi-user.target
+
+Enable the services, and start them.
+
+    sudo systemctl enable jwb-index.timer jwb-rpi
+    sudo systemctl start jwb-index.timer jwb-rpi
+
+Now you should have your own JW Broadcasting TV station.
