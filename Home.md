@@ -5,7 +5,7 @@
 **JW Broadcasting:**
 * [[jwb-index]] - Download or index videos.
 * [[jwb-stream]] - Play a streaming channel.
-* ~~[[jwb-rpi]] - Download and play videos, like a channel. Made for Raspberry Pi.~~
+* [[jwb-rpi]] - Play downloaded videos randomly. Made for the Raspberry Pi.
 
 **JW.ORG:**
 * [[nwt-index]] - Download or index recordings
