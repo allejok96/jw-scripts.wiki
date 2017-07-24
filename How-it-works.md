@@ -2,7 +2,7 @@
 
 The scripts parses JSON files found at jw.org, optionally downloads the videos in them and/or adds them to a playlist. This is done recursively for every category.
 
-#### Rate limit
+## Rate limit
 
 Downloading many (or all) videos could put an unnecessary load on the jw.org servers. Many sites would block this kind of automated downloading, but I have never experienced that with jw.org. Nevertheless I have set a default speed limit to prevent any problems for the organization.
 
