@@ -44,7 +44,7 @@ We need to create three systemd units. Customize the options to fit your needs.
     Description=Download the latest JW videos
 
     [Service]
-    ExecStart=/usr/bin/jwb-index --latest --download --free 100 /home/pi/jwb
+    ExecStart=/usr/local/bin/jwb-index --latest --download --free 100 /home/pi/jwb
     User=pi
 
     [Install]
@@ -53,8 +53,8 @@ We need to create three systemd units. Customize the options to fit your needs.
 **`/etc/systemd/system/jwb-index.timer`**
 
     [Timer]
-    OnCalendar=08:00
-
+    OnCalendar=hourly
+    Persistent=yes
 
 **`/etc/systemd/system/jwb-rpi.service`**
 
@@ -62,7 +62,7 @@ We need to create three systemd units. Customize the options to fit your needs.
     Description=Play JW videos
 
     [Service]
-    ExecStart=/usr/bin/jwb-rpi /home/pi/jwb
+    ExecStart=/usr/local/bin/jwb-rpi /home/pi/jwb
     User=pi
 
     [Install]
