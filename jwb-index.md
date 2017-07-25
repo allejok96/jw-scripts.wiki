@@ -6,27 +6,35 @@ Download all Children videos (so you can add them to your Plex library)
 
     jwb-index --mode filesystem --download --category VODChildren
 
-Download the latest Swedish medium quality videos
+Make a playlist with the latest Swedish medium quality videos
 
-    jwb-index --mode filesystem --download --latest --lang=Z --quality=480
+    jwb-index --mode m3u --latest --lang=Z --quality=480
 
-Create a playlist that can be used to play videos in Kodi (don't do it, use the [add-on](http://ca0abinary.github.io/plugin.video.jwtv-unofficial/))
+Download all videos since 2017, or until there is 1GB free space left (IMPORTANT, see "Disk Usage" below!)
 
-    jwb-index --mode m3u
-
-Download all videos since 2017, or until the disk is full
-
-    jwb-index --download --since 2017-01-01 --free 100 /media/usb
+    jwb-index --download --since 2017-01-01 --free 1000 /media/usb
 
 ## Downloading
 
 If you add the `--download` flag, all videos will be downloaded. The size (and optionally checksum) is verified and corrupted videos are deleted and re-downloaded. Playlists or other output will point to the downloaded file instead of the online URL.
 
+#### Speed limit
 The download speed is by default throttled to 1 megabyte/s to not use up the JW servers bandwidth. You can change this via the flag `--limit-rate`. The setting will be passed to curl. From the curl manpage:
 > The  given speed is measured in bytes/second, unless a suffix is
 > appended.  Appending  'k'  or  'K'  will  count  the  number  as
 > kilobytes,  'm' or M' makes it megabytes, while 'g' or 'G' makes
 > it gigabytes. Examples: 200K, 3m and 1G.
+
+#### Excluded videos
+You can exclude a category from being downloaded with the `--exclude` flag. By default the meeting music videos, `VODSJJMeetings`, are excluded. The exclude only applies to *downloading*, so they will still get indexed. If you want to include them, use `--category VODSJJMeetings,[category ...]`
+
+#### Disk usage
+READ CAREFULLY, OR YOU MIGHT LOOSE YOUR VIDEOS!
+
+Use the flag `--free` to set how much disk space (in megabytes) to keep free. Older videos will be deleted to make room for newer ones ("videos" means *MP4 files* in the output directory).
+
+If the limit is exceeded *before start*, a warning will be shown. To get rid of this, use `--no-warning`.
+
 
 ## Scheduling
 
@@ -37,33 +45,21 @@ If you are running `jwb-index` frequently to get the latest videos, you might wa
     # Do a full index daily
     0 0 * * * jwb-index --latest --mode filesystem /home/user/broadcasting/
 
-## Disk usage
-
-Use the flag `--free` to set how much disk space (in megabytes) to keep free. Older videos will be deleted to make room for newer ones ("videos" means *MP4 files* in the data directory).
-
-If the limit is exceeded *before start*, a warning will be shown. To get rid of this, use `--no-warning`.
 
 ## Modes
 
-### filesystem
-
+#### filesystem
 This is for you **Plex** users. This mode creates directories for all the categories, with symlinks to the videos. You probably also want to use **`--download`**, or else the directories will be empty. The actual videos are saved in the `jwb-LANG` directory. This is done to save disk space, since the same videos appear in multiple categories. This mode only works on filesystems that supports symbolic links.
 
-### m3u
-
+#### m3u
 This mode creates a m3u playlist containing the categories and videos. Browsing the playlist is similar to browsing the categories at JW Broadcasting. Only **Kodi** (and *some* media players) seems to be able to open a playlist hierarchy like this, without hanging.
 
-### m3ucompat
-
+#### m3ucompat
 This mode creates a playlist for every category and sub-category. It will be more of a mess to find the right one, but **most media players** will handle them just fine.
 
-### stdout
-
+#### stdout
 This mode simply outputs URLs to stdout. The output can be piped into another command. 
 
-### html
-
+#### html
 This mode generates HTML files with links to the videos.
-
-I use this to get a list of the Bible books (see [[nwt-index]]) and put it in my phone. If I want to download a chapter, I click the link - much quicker than browsing the website.
 
