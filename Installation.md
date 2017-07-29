@@ -1,15 +1,16 @@
-Get the scripts, and install them system wide (optional):
+## Installation on Linux
 
-    git clone https://github.com/allejok96/jw-scripts.git
-    cd jw-scripts
-    sudo python3 setup.py install
-
-### Requirements
-
+Requirements:
 - python 3.4+
 - python-setuptools
 - curl
 - python-urllib3 (automatically installed)
+
+```
+git clone https://github.com/allejok96/jw-scripts.git
+cd jw-scripts
+sudo python3 setup.py install
+```
 
 ## Installation on Windows 10
 
