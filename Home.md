@@ -1,5 +1,5 @@
 **General:**
-* [[Installation and requirements|Installation]]
+* [[Installation]] - Linux or Windows 10
 * [[How it works]] - Technical and legal stuff
 
 **JW Broadcasting:**
