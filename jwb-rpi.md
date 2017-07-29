@@ -45,7 +45,6 @@ We need to create three systemd units. Customize the options to fit your needs.
 
     [Service]
     ExecStart=/usr/local/bin/jwb-index --latest --download --free 100 /home/pi/jwb
-    Type=oneshot
     User=pi
 
 **`/etc/systemd/system/jwb-index.timer`**
