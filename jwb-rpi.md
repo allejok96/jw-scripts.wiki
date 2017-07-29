@@ -2,12 +2,14 @@ This script turns a Linux rig into a JW Broadcasting "TV channel". This is *not*
 
 * Videos are played randomly in a loop
 * Resumes playback when restarting
-* New videos get downloaded regularly (jwb-index)
-* Old videos get deleted when disk space is low (jwb-index)
+* New videos get downloaded regularly ([[jwb-index]])
+* Old videos get deleted when disk space is low ([[jwb-index]])
 
 ## Installation and preparation
 
-This guide is written for a Raspberry Pi, but naturally this can be used on any Linux box. If you're not using a Pi, you'll have to include another media player at the end of the `jwb-rpi` command  (see [jwb-stream](https://github.com/allejok96/jw-scripts/wiki/jwb-stream#examples) for examples).
+This guide is written for a Raspberry Pi, but naturally this can be used on any Linux box.
+
+If you're not using a Pi, you'll have to append a media player as an argument to `jwb-rpi`  (see [[jwb-stream]]).
 
 ---
 
@@ -34,43 +36,55 @@ Now you can start to fill up the collection of videos:
 
     jwb-index --since 2017-01-01 --free 100 --download --limit-rate 0 /home/pi/jwb
 
-## Service units
+## Playback service
 
-We need to create three systemd units. Customize the options to fit your needs.
-
-**`/etc/systemd/system/jwb-index.service`**
-
-    [Unit]
-    Description=Download the latest JW videos
-
-    [Service]
-    ExecStart=/usr/local/bin/jwb-index --latest --download --free 100 /home/pi/jwb
-    User=pi
-
-**`/etc/systemd/system/jwb-index.timer`**
-
-    [Timer]
-    OnCalendar=hourly
-    Persistent=yes
-
-    [Install]
-    WantedBy=multi-user.target
+Create the service file for video playback.
 
 **`/etc/systemd/system/jwb-rpi.service`**
+```ini
+[Unit]
+Description=Play JW videos
 
-    [Unit]
-    Description=Play JW videos
+[Service]
+ExecStart=/usr/local/bin/jwb-rpi /home/pi/jwb
+User=pi
 
-    [Service]
-    ExecStart=/usr/local/bin/jwb-rpi /home/pi/jwb
-    User=pi
+[Install]
+WantedBy=multi-user.target
+```
 
-    [Install]
-    WantedBy=multi-user.target
+And enable it.
 
-Enable the services, and start them.
+    sudo systemctl enable jwb-rpi
 
-    sudo systemctl enable jwb-index.timer jwb-rpi
-    sudo systemctl start jwb-index.timer jwb-rpi
+Now, if your Pi won't be having a internet connection, go to [[jwb-import]].
 
-Now you should have your own JW Broadcasting TV station.
+## Download service
+
+Create the service file and tweak the options as you like (see [[jwb-index]]).
+
+**`/etc/systemd/system/jwb-index.service`**
+```ini
+[Unit]
+Description=Download the latest JW videos
+
+[Service]
+ExecStart=/usr/local/bin/jwb-index --latest --download --free 100 /home/pi/jwb
+User=pi
+```
+
+**`/etc/systemd/system/jwb-index.timer`**
+```ini
+[Timer]
+OnCalendar=daily
+Persistent=yes
+
+[Install]
+WantedBy=multi-user.target
+```
+
+And enable that too.
+
+    sudo systemctl enable jwb-index.timer
+
+Now you should have your own "JW Broadcasting TV station".
