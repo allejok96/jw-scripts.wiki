@@ -10,13 +10,20 @@ Make a playlist with the latest Swedish medium quality videos
 
     jwb-index --mode m3u --latest --lang=Z --quality=480
 
-Download all videos since 2017, or until there is 1GB free space left (IMPORTANT, see "Disk Usage" below!)
+Download all videos since 2017, or until there is 1GB free space left (see "Disk Usage" below!)
 
     jwb-index --download --since 2017-01-01 --free 1000 /media/usb
 
 ## Downloading
 
 If you add the `--download` flag, all videos will be downloaded. The size (and optionally checksum) is verified and corrupted videos are deleted and re-downloaded. Playlists or other output will point to the downloaded file instead of the online URL.
+
+#### Disk usage
+READ CAREFULLY, OR YOU MIGHT LOOSE YOUR VIDEOS!
+
+Use the flag `--free` to set how much disk space (in megabytes) to keep free. Older videos will be deleted to make room for newer ones ("videos" means *MP4 files* in the output directory).
+
+If the limit is exceeded *before start*, a warning will be shown. To get rid of this, use `--no-warning`.
 
 #### Speed limit
 The download speed is by default throttled to 1 megabyte/s to not use up the JW servers bandwidth. You can change this via the flag `--limit-rate`. The setting will be passed to curl. From the curl manpage:
@@ -28,14 +35,6 @@ The download speed is by default throttled to 1 megabyte/s to not use up the JW 
 #### Excluded videos
 You can exclude a category from being downloaded with the `--exclude` flag. By default the meeting music videos, `VODSJJMeetings`, are excluded. The exclude only applies to *downloading*, so they will still get indexed. If you want to include them, use `--category VODSJJMeetings,[category ...]`
 
-#### Disk usage
-READ CAREFULLY, OR YOU MIGHT LOOSE YOUR VIDEOS!
-
-Use the flag `--free` to set how much disk space (in megabytes) to keep free. Older videos will be deleted to make room for newer ones ("videos" means *MP4 files* in the output directory).
-
-If the limit is exceeded *before start*, a warning will be shown. To get rid of this, use `--no-warning`.
-
-
 ## Scheduling
 
 If you are running `jwb-index` frequently to get the latest videos, you might want to use the `--latest` flag. This will create a category called "Latest Videos". If you are on Linux, you might add something like this to your crontab:
@@ -45,6 +44,7 @@ If you are running `jwb-index` frequently to get the latest videos, you might wa
     # Do a full index daily
     0 0 * * * jwb-index --latest --mode filesystem /home/user/broadcasting/
 
+Another alternative is systemd units. You can find some examples at the [[jwb-rpi]] page.
 
 ## Modes
 
