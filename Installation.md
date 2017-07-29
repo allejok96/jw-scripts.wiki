@@ -1,20 +1,17 @@
-First, get the scripts
+Get the scripts, and install them system wide (optional):
 
     git clone https://github.com/allejok96/jw-scripts.git
     cd jw-scripts
-
-Now you can run them directly from that directory, or install them system wide:
-
-    sudo python setup.py install
+    sudo python3 setup.py install
 
 ### Requirements
 
 - python 3.4+
-- python-urllib3
 - python-setuptools
 - curl
+- python-urllib3 (automatically installed)
 
-### Installation on Windows 10
+## Installation on Windows 10
 
 1. Create a folder in C drive e.g. `C:\JWBroadcast\`
 1. Install [git](https://git-scm.com/download/win) (optionally you can install inside the folder in 1. above [posh-git](https://github.com/dahlbyk/posh-git))
