@@ -12,9 +12,11 @@ Copy videos from a USB to the video directory. Delete old videos so there is alw
 
 ## Automatic import with devmon
 
-Using `devmon` you can run `jwb-import` automatically every time a USB media is inserted. `devmon` is a part of the `udevil` package.
+Using `devmon` you can run `jwb-import` automatically every time a USB media is inserted. `devmon` is a part of the `udevil` package. In Debian, `udevil` pulls down Zenity and GTK3, which you probably don't want. To circumvent this, run:
 
-This is a example service and script that will import videos as the user `pi` to the directory `/jwb`. Videos must be stored at the root of the USB media, and be named ".mp4". Output will be sent to the console. After import is done, the media will be unmounted and video playback continues.
+    sudo apt-get install --no-install-recommends udevil pmount udisks2
+
+The following service and script is an example. You might have to tweak some lines to make it fit your needs. Right now it will import videos as the user `pi` to the directory `/jwb`. Videos must be stored at the root of the USB media, and be named ".mp4". Output will be sent to the console. After import is done, the media will be unmounted and video playback continues.
 
 **`/etc/systemd/system/jwb-import.service`**
 ```ini
