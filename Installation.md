@@ -12,6 +12,8 @@ cd jw-scripts
 sudo python3 setup.py install
 ```
 
+For Raspberry Pi specific instructions and example services, see [[jwb-rpi]] and [[jwb-import]].
+
 ## Installation on Windows 10
 
 1. Create a folder in C drive e.g. `C:\JWBroadcast\`
