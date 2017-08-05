@@ -18,7 +18,7 @@ Using `devmon` you can run `jwb-import` automatically every time a USB media is 
 
 The following service and script is an example. You might have to tweak some lines to make it fit your needs. Right now it will import videos as the user `pi` to the directory `/jwb`. Videos must be stored at the root of the USB media, and be named ".mp4". Output will be sent to the console. After import is done, the media will be unmounted and video playback continues.
 
-**`/etc/systemd/system/jwb-import.service`**
+**`/etc/systemd/system/jwb-import-monitor.service`**
 ```ini
 [Unit]
 Description=Auto import JW videos
