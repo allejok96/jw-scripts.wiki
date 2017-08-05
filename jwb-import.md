@@ -30,7 +30,7 @@ ExecStart=/usr/bin/devmon --exec-on-drive "/usr/local/bin/jwb-import-auto %%f" -
 WantedBy=multi-user.target
 ```
 
-**`/usr/local/bin/jwb-index-auto`**
+**`/usr/local/bin/jwb-import-auto`**
 ```sh
 #!/bin/bash
 # Args: DEVICE
