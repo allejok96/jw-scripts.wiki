@@ -1,6 +1,6 @@
 Copy new videos from one directory to another, deleting old videos to make room.
 
-This is for use with `jwb-rpi` if the computer has no internet connection. On a computer with internet, download the videos with `jwb-index` to a USB stick. The put the stick into the offline computer and update the videos with this `jwb-import` script.
+This is for use with jwb-rpi if the computer has no internet connection. On a computer with internet, download the videos with jwb-index to a USB stick. The put the stick into the offline computer and update the videos with this jwb-import script.
 
 First see [[jwb-rpi]] on how to set up video playback on a Raspberry Pi.
 
