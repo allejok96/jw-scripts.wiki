@@ -69,7 +69,7 @@ Create the service file and tweak the options as you like (see [[jwb-index]]).
 Description=Download the latest JW videos
 
 [Service]
-ExecStart=/usr/local/bin/jwb-index --latest --download --free 100 /home/pi/jwb
+ExecStart=/usr/local/bin/jwb-index --latest --download --free 100 --no-warning /home/pi/jwb
 User=pi
 ```
 
