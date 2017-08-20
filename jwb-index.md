@@ -32,6 +32,15 @@ The download speed is by default throttled to 1 megabyte/s to not use up the JW 
 > kilobytes,  'm' or M' makes it megabytes, while 'g' or 'G' makes
 > it gigabytes. Examples: 200K, 3m and 1G.
 
+`0` will turn it off completely (see below).
+
+#### Downloading under Windows
+`FileNotFoundError: [WinError 2] The system cannot find the file specified`
+
+This probably means that curl cannot be found in your PATH environment variable. First make sure you've downloaded curl. And then, to make life easier, you can specify the exact path to curl using the `--curl-path` flag.
+
+If you for some reason cannot make curl work, you can turn off the bandwidth limit (which requires curl) with `--limit-rate 0`. Now Pythons internal urllib will be used instead of calling curl.
+
 #### Excluded videos
 You can exclude a category from being downloaded with the `--exclude` flag. By default the meeting music videos, `VODSJJMeetings`, are excluded. The exclude only applies to *downloading*, so they will still get indexed. If you want to include them, use `--category VODSJJMeetings,[category ...]`
 
@@ -49,7 +58,7 @@ Another alternative is systemd units. You can find some examples at the [[jwb-rp
 ## Modes
 
 #### filesystem
-This is for you **Plex** users. This mode creates directories for all the categories, with symlinks to the videos. You probably also want to use **`--download`**, or else the directories will be empty. The actual videos are saved in the `jwb-LANG` directory. This is done to save disk space, since the same videos appear in multiple categories. This mode only works on filesystems that supports symbolic links.
+This is for you **Plex** users. This mode creates directories for all the categories, with symlinks to the videos. You probably also want to use `--download`, or else the directories will be empty. The actual videos are saved in the `jwb-LANG` directory. This is done to save disk space, since the same videos appear in multiple categories. This mode only works on filesystems that supports symbolic links.
 
 #### m3u
 This mode creates a m3u playlist containing the categories and videos. Browsing the playlist is similar to browsing the categories at JW Broadcasting. Only **Kodi** (and *some* media players) seems to be able to open a playlist hierarchy like this, without hanging.
