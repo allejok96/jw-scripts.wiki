@@ -32,3 +32,14 @@ For Raspberry Pi specific instructions and example services, see [[jwb-rpi]] and
     - `jwb-index --download --category VODChildren --curl-path C:\JWB\curl\bin\curl.exe`
 
 Thanks to [@pattikay](https://github.com/pattikay) for providing instructions. 
+
+## Installation on MacOS
+
+This is a problem with Python itself. From [Stackoverflow](https://stackoverflow.com/questions/42098126/mac-osx-python-ssl-sslerror-ssl-certificate-verify-failed-certificate-verify):
+> `ssl.SSLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed (_ssl.c:749)`
+>
+> When you run the python installer, they display this information to you. It is also documented in `/Applications/Python 3.6/ReadMe.rtf`, but it's very easily overlooked.
+>
+> Just browse to `Applications/Python 3.6` and double-click `Install Certificates.command`
+>
+> There is an [issue](http://bugs.python.org/issue29480) in the Python bug tracker about this.
