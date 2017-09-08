@@ -49,9 +49,11 @@ You can exclude a category from being downloaded with the `--exclude` flag. By d
 If you are running `jwb-index` frequently to get the latest videos, you might want to use the `--latest` flag. This will create a category called "Latest Videos". If you are on Linux, you might add something like this to your crontab:
 
     # Download latest videos hourly
-    0 * * * * jwb-index --latest --download --mode filesystem /home/user/broadcasting/
+    0 * * * * jwb-index --mode filesystem --download --latest /home/user/broadcasting/
     # Do a full index daily
-    0 0 * * * jwb-index --latest --mode filesystem /home/user/broadcasting/
+    15 0 * * * jwb-index --mode filesystem --clean /home/user/broadcasting/
+
+The `--clean` flag will clean out old symlinks before indexing, so the "Latest Videos" directory won't contain ALL videos after a while.
 
 Another alternative is systemd units. You can find some examples at the [[jwb-rpi]] page.
 
