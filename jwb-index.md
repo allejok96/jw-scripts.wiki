@@ -14,9 +14,18 @@ Download all videos since 2017, or until there is 1GB free space left (see "Disk
 
     jwb-index --download --since 2017-01-01 --free 1000 /media/usb
 
+## Categories
+
+Categories are the "sections" seen when browsing tv.jw.org. Their codenames appears in the beginning of the output every time `jwb-index` is run, or in the URL bar when browsing tv.jw.org. Some examples are `VODChildren`, and `StudioFeatured`.
+
+Limit the indexing to one or more categories by using `--category CODENAME,CODENAME ...`. Categories are indexed recursively. The default category is `VideoOnDemand`, which is the top one.
+
+#### Excluded categories
+You can exclude a category from being *downloaded* with the `--exclude` flag. The category will still be indexed. By default the meeting music videos, `VODSJJMeetings`, are excluded. If you want to include them, use `--category VODSJJMeetings ...`. Note that excluding applies to that category only, it is not recursive.
+
 ## Downloading
 
-If you add the `--download` flag, all videos will be downloaded. The size (and optionally checksum) is verified and corrupted videos are deleted and re-downloaded. Playlists or other output will point to the downloaded file instead of the online URL.
+If you add the `--download` flag, videos will be downloaded. The size (and optionally checksum) is verified and corrupted videos are deleted and re-downloaded. Playlists, or other generated output, will point to the downloaded file instead of the online URL.
 
 #### Disk usage
 READ CAREFULLY, OR YOU MIGHT LOOSE YOUR VIDEOS!
@@ -40,9 +49,6 @@ The download speed is by default throttled to 1 megabyte/s to not use up the JW 
 This probably means that curl cannot be found in your PATH environment variable. First make sure you've downloaded curl. And then, to make life easier, you can specify the exact path to curl using the `--curl-path` flag.
 
 If you for some reason cannot make curl work, you can turn off the bandwidth limit (which requires curl) with `--limit-rate 0`. Now Pythons internal urllib will be used instead of calling curl.
-
-#### Excluded videos
-You can exclude a category from being downloaded with the `--exclude` flag. By default the meeting music videos, `VODSJJMeetings`, are excluded. The exclude only applies to *downloading*, so they will still get indexed. If you want to include them, use `--category VODSJJMeetings,[category ...]`
 
 ## Scheduling
 
