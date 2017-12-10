@@ -41,14 +41,14 @@ The download speed is by default throttled to 1 megabyte/s to not use up the JW 
 > kilobytes,  'm' or M' makes it megabytes, while 'g' or 'G' makes
 > it gigabytes. Examples: 200K, 3m and 1G.
 
-`0` will turn it off completely (see below).
+`0` will turn it off completely.
 
 #### Downloading under Windows
 `FileNotFoundError: [WinError 2] The system cannot find the file specified`
 
 This probably means that curl cannot be found in your PATH environment variable. First make sure you've downloaded curl. And then, to make life easier, you can specify the exact path to curl using the `--curl-path` flag.
 
-If you for some reason cannot make curl work, you can turn off the bandwidth limit (which requires curl) with `--limit-rate 0`. Now Pythons internal urllib will be used instead of calling curl.
+If you for some reason cannot make curl work, you can switch to Python's urllib with the flag `--no-curl`. This will also disable the progress bar and bandwidth limit supplied by curl.
 
 ## Scheduling
 
