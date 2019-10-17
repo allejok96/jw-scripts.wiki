@@ -1,4 +1,4 @@
-Download or index videos from tv.jw.org
+Download or index videos and mp3 files from jw.org
 
 ## Examples 
 
@@ -16,9 +16,21 @@ Download all videos since 2017, or until there is 1GB free space left (see "Disk
 
 ## Categories
 
-Categories are the "sections" seen when browsing tv.jw.org. Their codenames appears in the beginning of the output every time `jwb-index` is run, or in the URL bar when browsing tv.jw.org. Some examples are `VODChildren`, and `StudioFeatured`.
+The category codenames can be seen in the address bar when browsing videos at jw.org. The codenames also appears in the beginning of the output every time `jwb-index` is run. Some examples are `VODStudio`, `StudioMonthlyPrograms` and `VODProgramsEvents`.
 
-Limit the indexing to one or more categories by using `--category CODENAME,CODENAME ...`. Categories are indexed recursively. The default category is `VideoOnDemand`, which is the top one.
+Limit the indexing to one or more categories by using `--category CODENAME,CODENAME ...`. Categories are indexed recursively.
+
+#### Audio and other stuff
+
+The default category is `VideoOnDemand`, which is the top one containing videos. But since the removal of tv.jw.org, some categories are no longer clearly visible on the website. Some of them are:
+
+- `Audio`
+- `WebHomeSlider` (featured videos)
+- `LatestVideos`
+
+If you for example want to see all Audio subcategories, run:
+
+    jwb-index --mode stdout --category Audio >/dev/null
 
 #### Excluded categories
 You can exclude a category from being *downloaded* with the `--exclude` flag. The category will still be indexed. By default the meeting music videos, `VODSJJMeetings`, are excluded. If you want to include them, use `--category VODSJJMeetings ...`. Note that excluding applies to that category only, it is not recursive.
