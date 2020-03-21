@@ -42,9 +42,9 @@ If you add the `--download` flag, videos will be downloaded. The size (and optio
 #### Disk usage
 READ CAREFULLY, OR YOU MIGHT LOOSE YOUR VIDEOS!
 
-Use the flag `--free` to set how much disk space (in megabytes) to keep free. Older videos will be deleted to make room for newer ones ("videos" means *MP4 files* in the output directory).
+Use the flag `--free` to set how much disk space (in megabytes) to keep free. If the disk space gets low, old videos will start being deleted to make room for newer ones ("videos" means *MP4 files* in the output directory).
 
-If the limit is exceeded *before start*, a warning will be shown. To get rid of this, use `--no-warning`.
+If the disk space is already too low *before start*, a warning will be shown. To get rid of this (an thus immediately start auto-deleting videos), use `--no-warning`.
 
 #### Speed limit
 The download speed is by default throttled to 1 megabyte/s to not use up the JW servers bandwidth. You can change this via the flag `--limit-rate`. The setting will be passed to curl. From the curl manpage:
