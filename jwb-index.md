@@ -69,9 +69,9 @@ If you are running `jwb-index` frequently to get the latest videos, you might wa
     # Download latest videos hourly
     0 * * * * jwb-index --mode filesystem --download --latest /home/user/broadcasting/
     # Do a full index daily
-    15 0 * * * jwb-index --mode filesystem --clean /home/user/broadcasting/
+    15 0 * * * jwb-index --mode filesystem --clean-symlinks /home/user/broadcasting/
 
-The `--clean` flag will clean out old symlinks before indexing, so the "Latest Videos" directory won't contain ALL videos after a while.
+The `--clean-symlinks` flag will clean out old symlinks before indexing, so the "Latest Videos" directory won't contain ALL videos after a while.
 
 Another alternative is systemd units. You can find some examples at the [[jwb-rpi]] page.
 
@@ -81,14 +81,16 @@ Another alternative is systemd units. You can find some examples at the [[jwb-rp
 This is for you **Plex** users. This mode creates directories for all the categories, with symlinks to the videos. You probably also want to use `--download`, or else the directories will be empty. The actual videos are saved in the `jwb-LANG` directory. This is done to save disk space, since the same videos appear in multiple categories. This mode only works on filesystems that supports symbolic links.
 
 #### m3u
-This mode creates a m3u playlist containing the categories and videos. Browsing the playlist is similar to browsing the categories at JW Broadcasting. Only **Kodi** (and *some* media players) seems to be able to open a playlist hierarchy like this, without hanging.
+This mode creates a m3u playlist tree. This is useful if you want to be able to browse and play videos on demand, instead of having to download all of them.
+
+Only **Kodi** (and *some* media players) seems to be able to open a playlist hierarchy like this, without hanging.
 
 #### m3ucompat
-This mode creates a playlist for every category and sub-category. It will be more of a mess to find the right one, but **most media players** will handle them just fine.
+Same as m3u, but the playlists will not have a "tree" layout. It will be more messy browsing, but **most media players** will handle them just fine.
 
 #### stdout
-This mode simply outputs URLs to stdout. The output can be piped into another command. 
+This mode simply outputs URLs (or filenames) to stdout. The output can be piped into another command. 
 
 #### html
-This mode generates HTML files with links to the videos.
+This mode generates simple HTML files with links to the videos.
 
