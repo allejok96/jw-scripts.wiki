@@ -14,6 +14,14 @@ sudo python3 setup.py install
 
 For Raspberry Pi specific instructions and example services, see [[jwb-rpi]] and [[jwb-import]].
 
+## Docker installation
+
+    cd jw-scripts
+    docker build -t jw-scripts .
+    docker run -v /Users/yourusername/Downloads:/downloads -it jw-scripts
+
+Thanks to [@andresavic](https://github.com/andresavic). 
+
 ## Installation on Windows 10
 
 1. Create a folder anywhere e.g. `C:\JWB\`.
@@ -31,7 +39,7 @@ For Raspberry Pi specific instructions and example services, see [[jwb-rpi]] and
 1. To use jwb-index you must specify the path to curl. For example:
     - `jwb-index --download --category VODChildren --curl-path C:\JWB\curl\bin\curl.exe`
 
-Thanks to [@pattikay](https://github.com/pattikay) for providing instructions. 
+Thanks to [@pattikay](https://github.com/pattikay). 
 
 ## Installation on MacOS
 
