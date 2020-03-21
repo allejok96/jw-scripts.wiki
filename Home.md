@@ -6,9 +6,6 @@
 * [[jwb-index]] - Download or index videos
 * [[jwb-stream]] - Play a streaming channel
 
-**JW.ORG:**
-* [[nwt-index]] - Download or index recordings
-
 **Raspberry Pi tutorials:**
-* [[jwb-rpi]] - (Download and) Play videos randomly
-* [[jwb-import]] - Offline import of videos
+* [[jwb-offline]] - (Download and) Play videos randomly
+* [[jwb-offline-import]] - Copy videos to collection
