@@ -1,7 +1,5 @@
 Randomly stream videos from jw.org
 
-The 
-
 ## Examples
 
 **VLC**, English, best quality
