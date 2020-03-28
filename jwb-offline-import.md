@@ -1,39 +1,37 @@
 Copy new videos from one directory to another, deleting old videos to make room.
 
-This is for use with jwb-rpi if the computer has no internet connection. On a computer with internet, download the videos with jwb-index to a USB stick. The put the stick into the offline computer and update the videos with this jwb-import script.
+## Example scenario
 
-First see [[jwb-rpi]] on how to set up video playback on a Raspberry Pi.
+1. A Pi is running [[jwb-offline]], and has no internet.
+1. On a computer with internet, download videos with [[jwb-index]] to a USB stick.
+   - Videos must be stored in the root directory of the USB stick.
+   - Filenames must end with ".mp4".
+1. Now plug the USB stick into the Pi. The Pi will automatically
+   - Stop playback of videos
+   - Copy videos from the USB to the Pi
+   - Delete old videos to make room for newer
+   - Unmount the USB once finished
+   - Resume playback
 
-## Examples
+## Example setup
 
-Copy videos from a USB to the video directory. Delete old videos so there is always 100 MB disk space free.
-
-    jwb-import --free 100 /media/pi/usb /home/pi/jwb
-
-## Automatic import with devmon
-
-Using `devmon` you can run `jwb-import` automatically every time a USB media is inserted. `devmon` is a part of the `udevil` package. In Debian, `udevil` pulls down Zenity and GTK3, which you probably don't want. To circumvent this, run:
+To auto start the import, we use `devmon` (found in the `udevil` package). In Debian, `udevil` pulls down Zenity and GTK3, which you probably don't want. To circumvent this, run:
 
     sudo apt-get install --no-install-recommends udevil pmount udisks2
 
-The following service and script is an example. You might have to tweak some lines to make it fit your needs. Right now it will import videos as the user `pi` to the directory `/jwb`. Videos must be stored at the root of the USB media, and be named ".mp4". Output will be sent to the console. After import is done, the media will be unmounted and video playback continues.
+Now create the script that will be run by `devmon` every time you plug in a USB.
 
-**`/etc/systemd/system/jwb-import-monitor.service`**
-```ini
-[Unit]
-Description=Auto import JW videos
+In this example the user is `pi` and the videos are saved to `/home/pi/jwb`. Tweak it to suit your needs.
 
-[Service]
-ExecStart=/usr/bin/devmon --exec-on-drive "/usr/local/bin/jwb-import-auto %%f" --no-gui --no-mount
-
-[Install]
-WantedBy=multi-user.target
-```
-
-**`/usr/local/bin/jwb-import-auto`**
+**`/usr/local/bin/jwb-auto-import`**
 ```sh
 #!/bin/bash
 # Args: DEVICE
+
+# Set username and video directory here (no space in filename please)
+user = pi
+destination = /home/pi/jwb
+
 mount "$1" /mnt
 if [[ $(echo /mnt/*.mp4) = "/mnt/*.mp4" ]]; then
     # No videos found
@@ -45,11 +43,30 @@ exec &>/dev/tty0
 # Clear and wake up screen
 clear; echo -e '\e[9;100]'
 # Stop video playback so we can see
-systemctl stop jwb-rpi
+systemctl stop jwb-offline
 # Import, unmount, play
-su -c "jwb-import --free 100 /mnt /jwb" pi  # you can set destination and user here
+su -c "jwb-offline-import --free 100 /mnt $destination" "$user"
 umount /mnt
-systemctl start jwb-rpi
+systemctl start jwb-offline
 # Set screen timeout to 1 min
 echo -e '\e[9;1]'
 ```
+
+Create the service file that will start `devmon`.
+
+**`/etc/systemd/system/jwb-auto-import.service`**
+```ini
+[Unit]
+Description=Auto import JW videos
+
+[Service]
+ExecStart=/usr/bin/devmon --exec-on-drive "/usr/local/bin/jwb-auto-import %%f" --no-gui --no-mount
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Enable and start the service
+
+    sudo systemctl enable jwb-auto-import
+    sudo systemctl start jwb-auto-import
