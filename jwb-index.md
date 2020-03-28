@@ -2,6 +2,10 @@ Download or index videos and mp3 files from jw.org
 
 ## Examples 
 
+Show all language codes
+
+    jwb-index --languages
+
 Download all Children videos (so you can add them to your Plex library)
 
     jwb-index --mode filesystem --download --category VODChildren
@@ -73,7 +77,7 @@ If you are running `jwb-index` frequently to get the latest videos, you might wa
 
 The `--clean-symlinks` flag will clean out old symlinks before indexing, so the "Latest Videos" directory won't contain ALL videos after a while.
 
-Another alternative is systemd units. You can find some examples at the [[jwb-rpi]] page.
+Another alternative is systemd units. You can find some examples at the [[jwb-offline]] page.
 
 ## Modes
 
