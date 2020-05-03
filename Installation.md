@@ -2,9 +2,8 @@
 
 Requirements:
 - python 3.4+
-- python-setuptools
-- curl
-- python-urllib3 (automatically installed)
+- curl (optionally use `--no-curl`)
+- python-setuptools (for system installation)
 
 ```
 git clone https://github.com/allejok96/jw-scripts.git
@@ -12,7 +11,7 @@ cd jw-scripts
 sudo python3 setup.py install
 ```
 
-For Raspberry Pi specific instructions and example services, see [[jwb-rpi]] and [[jwb-import]].
+For Raspberry Pi specific instructions and example services, see [[jwb-offline]] and [[jwb-offline-import]].
 
 ## Docker installation
 
@@ -22,7 +21,20 @@ For Raspberry Pi specific instructions and example services, see [[jwb-rpi]] and
 
 Thanks to [@andresavic](https://github.com/andresavic). 
 
-## Installation on Windows 10
+## Installation on Windows
+
+### Running directly
+
+1. Install Python from the Windows Store or from [here](https://www.python.org/downloads/windows/).
+1. Download [jw-scripts as a ZIP](https://github.com/allejok96/jw-scripts/archive/master.zip) and extract it.
+1. ~Download curl~ (needed?)
+1. Double click on `jwb-index-interactive.py`
+1. Type arguments, for example:
+    - `--download --category VODChildren`
+
+Note: in interactive mode you cannot use `>` to write output to a file.
+
+### System installation
 
 1. Create a folder anywhere e.g. `C:\JWB\`.
 1. Install [Python for Windows](https://www.python.org/downloads/windows/).
@@ -39,7 +51,7 @@ Thanks to [@andresavic](https://github.com/andresavic).
 1. To use jwb-index you must specify the path to curl. For example:
     - `jwb-index --download --category VODChildren --curl-path C:\JWB\curl\bin\curl.exe`
 
-Thanks to [@pattikay](https://github.com/pattikay). 
+Tested on Windows 10. Thanks to [@pattikay](https://github.com/pattikay). 
 
 ## Installation on MacOS
 
