@@ -5,21 +5,14 @@ Requirements:
 - curl (optionally use `--no-curl`)
 - python-setuptools (for system installation)
 
+System wide installation:
 ```
 git clone https://github.com/allejok96/jw-scripts.git
 cd jw-scripts
-sudo python3 setup.py install
+sudo python setup.py install
 ```
 
 For Raspberry Pi specific instructions and example services, see [[jwb-offline]] and [[jwb-offline-import]].
-
-## Docker installation
-
-    cd jw-scripts
-    docker build -t jw-scripts .
-    docker run -v /Users/yourusername/Downloads:/downloads -it jw-scripts
-
-Thanks to [@andresavic](https://github.com/andresavic). 
 
 ## Installation on Windows
 
@@ -63,3 +56,12 @@ This is a problem with Python itself. From [Stackoverflow](https://stackoverflow
 > Just browse to `Applications/Python 3.6` and double-click `Install Certificates.command`
 >
 > There is an [issue](http://bugs.python.org/issue29480) in the Python bug tracker about this.
+
+## Docker installation
+```
+cd jw-scripts
+docker build -t jw-scripts .
+docker run -v /Users/yourusername/Downloads:/downloads -it jw-scripts
+```
+
+Thanks to [@andresavic](https://github.com/andresavic). 
