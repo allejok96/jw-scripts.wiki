@@ -41,7 +41,7 @@ If you for example want to see all Audio subcategories, run:
     jwb-index --mode stdout --category Audio >/dev/null
 
 ### Excluded categories
-You can exclude a category from being *downloaded* with the `--exclude` flag. The category will still be indexed. By default the meeting music videos, `VODSJJMeetings`, are excluded. If you want to include them, use `--category VODSJJMeetings ...`. Note that excluding applies to that category only, it is not recursive.
+You can exclude a category with the `--exclude` flag. By default the meeting music videos, `VODSJJMeetings`, are excluded. If you want to include them, use `--category VODSJJMeetings ...`.
 
 ## Downloading
 
@@ -49,7 +49,7 @@ If you add the `--download` flag, videos will be downloaded. Playlists, or other
 
 Size, and optionally MD5 checksum, is verified. Corrupted videos may be re-downloaded with `--fix-broken`.
 
-If you want the .vtt subtitle files, you may use `--download=subtitles` or `--download=friendly-subtitles` if you want human readable filenames.
+If you want the .vtt subtitle files, you may use `--download=subtitles` or `--download=friendly-subtitles` to get human readable filenames.
 
 ### Disk usage
 READ CAREFULLY, OR YOU MIGHT LOOSE YOUR VIDEOS!
