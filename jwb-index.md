@@ -6,7 +6,7 @@ Show all language codes
 
     jwb-index --languages
 
-Download all Children videos (so you can add them to your Plex library)
+Download all Children videos, so you can add them to your Plex library (see "Modes" below)
 
     jwb-index --mode filesystem --ntfs --download --category VODChildren
 
@@ -91,6 +91,8 @@ Another alternative is systemd units. You can find some examples at the [[jwb-of
 
 ### filesystem
 This is for you **Plex** users. This mode creates directories for all the categories, with symlinks to the videos. You probably also want to use `--download`, or else the directories will be empty. The actual videos are saved in the `jwb-LANG` directory. This is done to save disk space, since the same videos appear in multiple categories. This mode only works on filesystems that supports symbolic links.
+
+In Plex you have to configure the library to be an ordinary folder view. You cannot let Plex index the directory of videos and auto-create collections, like it normally does, because it does not respect the way the videos are sorted, and it would create a mess of doublets.
 
 ### m3u
 This mode creates a m3u playlist tree. This is useful if you want to be able to browse and play videos on demand, instead of having to download all of them.
