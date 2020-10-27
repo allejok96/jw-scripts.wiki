@@ -16,7 +16,7 @@ Make a playlist with the latest Swedish medium quality videos
 
 Download all videos since 2017, or until there is 1GB free space left (see "Disk Usage" below!)
 
-    jwb-index --download --since 2017-01-01 --free 1000 /media/usb
+    jwb-index --download --friendly --since 2017-01-01 --free 1000 /media/usb
 
 Check and re-download broken videos
 
@@ -45,11 +45,13 @@ You can exclude a category with the `--exclude` flag. By default the meeting mus
 
 ## Downloading
 
-If you add the `--download` flag, videos will be downloaded. Playlists, or other generated output, will point to the downloaded file instead of the online URL.
+If you add the `--download` flag, videos will be downloaded. Playlists, or other generated output, will point to the downloaded file instead of the online URL. When combined with `--mode=` the downloaded files will be placed in a sub-directory.
 
 Size, and optionally MD5 checksum, is verified. Corrupted videos may be re-downloaded with `--fix-broken`.
 
-If you want the .vtt subtitle files, you may use `--download=subtitles` or `--download=friendly-subtitles` to get human readable filenames.
+If you want human readable filenames, use `--friendly`.
+
+If you want the .vtt subtitle files, you may use `--download-subtitles`.
 
 ### Disk usage
 READ CAREFULLY, OR YOU MIGHT LOOSE YOUR VIDEOS!
