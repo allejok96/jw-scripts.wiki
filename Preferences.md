@@ -25,9 +25,3 @@ This is where generated output, or downloaded files will be stored. When using d
 For some output modes that generate a single text file, you may specify _that_ filename instead:
 
     jwb-index -m m3u MyPlayList.m3u
-
-## NTFS / FAT compatibility
-
-When the script creates files with human readable file names, they may contains characters that are illegal on some filesystems. To remove those unsafe characters:
-
-    jwb-index -X [options]
