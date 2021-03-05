@@ -8,7 +8,7 @@ Or if you want all Interviews plus all Morning worship:
 
     jwb-index -c VODIntExp,VODPgmEvtMorningWorship [options]
 
-### Hidden categories
+## Hidden categories
 
 As you may remember, there was an audio only section at tv.jw.org. This category still exists in the API, even if it's not clearly seen on the website:
 
@@ -22,7 +22,7 @@ The `LatestVideos` category has a shortcut:
 
     jwb-index --latest [options]
 
-### Excluding a category
+## Excluding a category
 
 Categories are indexed recursively. Excluding a category will exclude all sub-categories.
 
