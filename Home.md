@@ -1,9 +1,14 @@
-**General:**
-* [[Installation]] - Linux or Windows 10
+#### Getting started
+* [[Installation]] on Windows or Linux.
 
-**JW Broadcasting:**
-* **jwb-index** - Download or index videos
+#### Using jwb-index
+* [[Preferences]]
+* [[Categories]]
+* [[Downloading]]
+* [[Output Modes]]
 
-**Raspberry Pi tutorials:**
-* [[jwb-offline]] - (Download and) Play videos randomly
-* [[jwb-offline-import]] - Copy videos to collection
+#### Advanced examples
+
+#### Raspberry Pi tutorials
+* [[Download and play videos|Raspberry Pi (online)]]
+* [[Import videos from USB and play|Raspberry Pi (offline)]]
