@@ -36,7 +36,7 @@ This can be used with **Plex**:
 
     jwb-index -m filesystem
 
-It creates a directory structure containing symbolic links to the videos (assuming the videos has been downloaded). Symbolic links are used to save disk space, since a video may appear in multiple categories. Your filesystem has to support symbolic links (see also [[NTFS / FAT support]]).
+It creates a directory structure containing symbolic links to the videos (assuming the videos has been downloaded). Symbolic links are used to save disk space, since a video may appear in multiple categories. Your filesystem has to support symbolic links (see also [[NTFS compatibility]]).
 
 In Plex you have to add the JW video directory to "Other videos", and at the top of the screen select "Folder" view. You cannot let Plex index the directory of videos and auto-create collections, like it normally does, because it does not respect the way the videos are sorted, and it will just create a mess.
 
