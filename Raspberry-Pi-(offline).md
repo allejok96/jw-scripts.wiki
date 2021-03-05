@@ -1,3 +1,5 @@
+> This article may be outdated
+
 Copy new videos from one directory to another, deleting old videos to make room.
 
 ## Example scenario
