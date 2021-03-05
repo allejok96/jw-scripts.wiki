@@ -7,7 +7,8 @@
 * [[Downloading]]
 * [[Output Modes]]
 
-#### Advanced examples
+#### Advanced features
+* [[Automatic cleanup]]
 
 #### Raspberry Pi tutorials
 * [[Download and play videos|Raspberry Pi (online)]]
