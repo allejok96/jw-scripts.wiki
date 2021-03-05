@@ -1,112 +1,199 @@
-Download or index videos and mp3 files from jw.org
+There are three main phases when running `jwb-index`:
 
-## Examples 
+1. Requesting URL's and metadata from jw.org
+2. Downloading files
+3. Creating some kind of output to represent the files / URL's
 
-Show all language codes
+You have to choose at least one of the [[Download|jwb-index#Downloading]] or [[Output Modes|jwb-index#Output Modes]].
 
-    jwb-index --languages
+## Preferences
 
-Download all Children videos, so you can add them to your Plex library (see "Modes" below)
+Check the available languages codes:
 
-    jwb-index --mode filesystem --ntfs --download --category VODChildren
+    jwb-index -L
 
-Make a playlist with the latest Swedish medium quality videos
+Pick your language. For Swedish, you'd specify:
 
-    jwb-index --mode m3u --latest --lang=Z --quality=480
+    jwb-index --lang Z [options]
 
-Download all videos since 2017, or until there is 1GB free space left (see "Disk Usage" below!)
+You can apply extra options, like 360P quality, and only including videos since 2019:
 
-    jwb-index --download --friendly --since 2017-01-01 --free 1000 /media/usb
+    jwb-index -Q 360 --since 2019-01-01 [options]
 
-Check and re-download broken videos
+Also specify the directory you want to save you data to:
 
-    jwb-index --download --checksum --fix-broken --category VODStudio
+    jwb-index [options] /path/to/JW/output/directory
+
+This is where generated output, or downloaded files will be stored. When using download in combination with some output modes, the script may put media files in a special sub-directory called `jwb-[LANGUAGE CODE]`.
+
+For some output modes that generate a single text file, you may specify _that_ filename instead:
+
+    jwb-index -m m3u MyPlayList.m3u
+
+#### NTFS / FAT support
+
+When the script creates files with human readable file names, they may contains characters that are illegal on some filesystems. To remove those unsafe characters:
+
+    jwb-index -X [options]
 
 ## Categories
 
-The category codenames can be seen in the address bar when browsing videos at jw.org. The codenames also appears in the beginning of the output every time `jwb-index` is run. Some examples are `VODStudio`, `StudioMonthlyPrograms` and `VODProgramsEvents`.
+Videos at jw.org are divided into sections or "categories". Every category has an unique code name that can be seen in the last part of the URL. The code names are also shown in the output of the script. The default category is `VideoOnDemand`. It is the top category of the Videos page at jw.org. There are other hidden categories.
 
-Limit the indexing to one or more categories by using `--category CODENAME,CODENAME ...`. Categories are indexed recursively.
+If you want only the Children's videos:
 
-### Audio and other stuff
+    jwb-index -c VODChildren [options]
 
-The default category is `VideoOnDemand`, which is the top one containing videos. But since the removal of tv.jw.org, some categories are no longer clearly visible on the website. Some of them are:
+Or if you want all Interviews plus all Morning worship:
 
-- `Audio`
-- `WebHomeSlider` (featured videos)
-- `LatestVideos`
+    jwb-index -c VODIntExp,VODPgmEvtMorningWorship [options]
 
-If you for example want to see all Audio subcategories, run:
+### Hidden categories
 
-    jwb-index --mode stdout --category Audio >/dev/null
+As you may remember, there was an audio only section at tv.jw.org. This category still exists in the API, even if it's not clearly seen on the website:
 
-### Excluded categories
-You can exclude a category with the `--exclude` flag. By default the meeting music videos, `VODSJJMeetings`, are excluded. If you want to include them, use `--category VODSJJMeetings ...`.
+    jwb-index -c Audio [options]
+
+Another special category is the Features videos page:
+
+    jwb-index -c WebHomeSlider [options]
+
+The `LatestVideos` category has a shortcut:
+
+    jwb-index --latest [options]
+
+### Excluding a category
+
+Categories are indexed recursively. Excluding a category will exclude all sub-categories.
+
+If you want to exclude, for example, all Music and feature length Movies:
+
+    jwb-index --exclude VODMusicVideos,VODMovies [options]
+
+By default “Sing Out Joyfully”—Meetings (`VODSJJMeetings`) are excluded. If you want it, you have to include it explicitly:
+
+    jwb-index -c VODSJJMeetings [options]
 
 ## Downloading
 
-If you add the `--download` flag, videos will be downloaded. Playlists, or other generated output, will point to the downloaded file instead of the online URL. When combined with `--mode=` the downloaded files will be placed in a sub-directory.
+> All examples in this section includes the `--latest` flag, as not specifying a category will result in a massive download.
 
-Size, and optionally MD5 checksum, is verified. Corrupted videos may be re-downloaded with `--fix-broken`.
+To download, for example, the latest videos:
 
-If you want human readable filenames, use `--friendly`.
+    jwb-index --latest -d
 
-If you want the .vtt subtitle files, you may use `--download-subtitles`.
+If you want human readable names (see also NTFS:
 
-### Disk usage
-READ CAREFULLY, OR YOU MIGHT LOOSE YOUR VIDEOS!
+    jwb-index --latest -d --friendly
 
-Use the flag `--free` to set how much disk space (in megabytes) to keep free. If the disk space gets low, old videos will start being deleted to make room for newer ones.
+You can also download `.vtt` files:
 
-*Any MP4-files stored in the output directory* risks getting deleted when the `--free` flag is used. Nothing except the date of the files are taken into consideration when deciding which files to delete. So don't store anything there you don't want to loose.
+    jwb-index --latest --download-subtitles 
 
 ### Speed limit
-The download speed is by default throttled to 1 megabyte/s to not use up the JW servers bandwidth. You can change this via the flag `--limit-rate`. The setting will be passed to curl. From the curl manpage:
-> The  given speed is measured in bytes/second, unless a suffix is
-> appended.  Appending  'k'  or  'K'  will  count  the  number  as
-> kilobytes,  'm' or M' makes it megabytes, while 'g' or 'G' makes
-> it gigabytes. Examples: 200K, 3m and 1G.
 
-`0` will turn it off completely.
+The download speed is by default throttled to 1 megabyte/s. To change it to 10 MB/s:
+
+    jwb-index --latest -d --limit-rate 10M
+
+To disable limit:
+
+    jwb-index --latest -d --limit-rate 0
+
+### File integrity check
+
+By default the script only checks the size of downloaded files. You can check MD5 checksums, but that can be quite CPU intensive:
+
+    jwb-index --latest -d --checksum
+
+To check all local files and re-download broken or updated ones:
+
+    jwb-index --latest -d --fix-broken
 
 ### Downloading under Windows
+
 `FileNotFoundError: [WinError 2] The system cannot find the file specified`
 
-This probably means that curl cannot be found in your PATH environment variable. First make sure you've downloaded curl. And then, to make life easier, you can specify the exact path to curl using the `--curl-path` flag.
+This probably means that curl cannot be found in your PATH environment variable. First make sure you've downloaded curl. And then, to make life easier, you can specify the exact path to curl:
 
-If you for some reason cannot make curl work, you can switch to Python's urllib with the flag `--no-curl`. This will also disable the progress bar and bandwidth limit supplied by curl.
+    jwb-index --latest -d --curl-path C:/path/to/curl.exe
 
-## Scheduling
+If you for some reason cannot make curl work, you can switch to Python's urllib with the flag (this will also disable progress bar and bandwidth limit):
 
-If you are running `jwb-index` frequently to get the latest videos, you might want to use the `--latest` flag. This will create a category called "Latest Videos". If you are on Linux, you might add something like this to your crontab:
+    jwb-index --latest -d --no-curl
 
-    # Download latest videos hourly
-    0 * * * * jwb-index --mode filesystem --download --latest /home/user/broadcasting/
-    # Do a full index daily
-    15 0 * * * jwb-index --mode filesystem --clean-symlinks /home/user/broadcasting/
+### Automatic cleanup
 
-The `--clean-symlinks` flag will clean out old symlinks before indexing, so the "Latest Videos" directory won't contain ALL videos after a while.
+READ CAREFULLY, OR YOU MIGHT LOOSE YOUR VIDEOS!
 
-Another alternative is systemd units. You can find some examples at the [[jwb-offline]] page.
+Let's say you store videos on a USB stick. As the stick fills up you want to delete old videos to make room for new ones. To keep 100 MB free, and automatically delete old videos when downloading, you'd specify:
 
-## Modes
+    jwb-index --latest -d --free 100
 
-### filesystem
-This is for you **Plex** users. This mode creates directories for all the categories, with symlinks to the videos. You probably also want to use `--download`, or else the directories will be empty. The actual videos are saved in the `jwb-LANG` directory. This is done to save disk space, since the same videos appear in multiple categories. This mode only works on filesystems that supports symbolic links.
+Note that *any MP4-files stored in the output directory* risks getting deleted, as the script only looks at the file name and date when deciding what files to delete. So don't store anything there you don't want to loose.
+
+#### Importing offline videos
+
+There is a special flag that copies local videos to the data directory. This can be used together with automatic cleanup to essential merge two video directories, keeping only the newest files:
+
+    jwb-index --free 500 --import /path/to/import/from /path/to/import/to
+
+## Output Modes
+
+Output modes makes use of the downloaded files or the metadata collected from jw.org. There are a few output modes and you can see them all using:
+
+    jwb-index --help
+
+Most output can be sorted. If you want newest first:
+
+    jwb-index --sort newest [options]
+
+### Writing to a file
+
+Create a concatenated playlist of all videos in all indexed categories:
+
+    jwb-index -m m3u
+
+Create a playlist for every category:
+
+    jwb-index -m m3u_multi
+
+Create a browseable HTML structure:
+
+    jwb-index -m html_tree
+
+#### Appending
+
+Normally, existing output files will be overwritten. If you want to extend them with new _unique_ videos, use:
+
+    jwb-index --append ...
+
+When using `--append` with `--sort=newest` it will actually _prepend_ the data.
+
+### Creating a directory structure
+
+This can be used with *Plex*:
+
+    jwb-index -m filesystem
+
+It creates a directory structure containing symbolic links to the videos (assuming the videos has been downloaded). Symbolic links are used to save disk space, since a video may appear in multiple categories. Your filesystem has to support symbolic links (see also [[NTFS / FAT support|jwb-index#ntfs--fat-support]]).
 
 In Plex you have to add the JW video directory to "Other videos", and at the top of the screen select "Folder" view. You cannot let Plex index the directory of videos and auto-create collections, like it normally does, because it does not respect the way the videos are sorted, and it will just create a mess.
 
-### m3u
-This mode creates a m3u playlist tree. This is useful if you want to be able to browse and play videos on demand, instead of having to download all of them.
+With time, some categories like Featured Videos will become cluttered, since links to valid videos are not removed. Once in a while you can remove all links and do a re-index:
 
-Only **Kodi** (and *some* media players) seems to be able to open a playlist hierarchy like this, without hanging.
+    jwb-index -m filesystem --clean-symlinks
 
-### m3ucompat
-Same as m3u, but the playlists will not have a "tree" layout. It will be more messy browsing, but **most media players** will handle them just fine.
+### Printing to the terminal
 
-### stdout
-This mode simply outputs URLs (or filenames) to stdout. The output can be piped into another command. 
+    jwb-index -m stdout
 
-### html
-This mode generates simple HTML files with links to the videos.
+This can be used in a script to pipe URL's to another program.
 
+### Running a program
+
+If you want to stream videos directly using VLC you could do something like:
+
+    jwb-index --latest --sort random -m run -- vlc --fullscreen
+
+This special output mode starts a program with the video links as arguments. It works similar to the Unix command `xargs` (but works on Windows too).
