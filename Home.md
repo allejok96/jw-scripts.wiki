@@ -9,6 +9,7 @@
 
 #### Advanced features
 * [[Automatic cleanup]]
+* [[Scheduling examples]]
 
 #### Raspberry Pi tutorials
 * [[Download and play videos|Raspberry Pi (online)]]
