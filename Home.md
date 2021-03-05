@@ -1,5 +1,5 @@
 #### Getting started
-* [[Installation]] on Windows or Linux.
+* [[Installation]]
 
 #### Using jwb-index
 * [[Preferences]]
