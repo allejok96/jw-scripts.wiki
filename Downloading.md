@@ -5,7 +5,7 @@ To download the latest videos:
 
     jwb-index --latest -d
 
-If you want human readable names (see also [[NTFS compatibility|Preferences#ntfs--fat-compatibility]]):
+If you want human readable names (see also [[NTFS compatibility]]):
 
     jwb-index --latest -d --friendly
 
