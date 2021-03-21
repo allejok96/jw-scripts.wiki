@@ -5,21 +5,27 @@ Requirements:
 - curl (optionally use `--no-curl`)
 - python-setuptools (for system installation)
 
-System wide installation:
+Latest version can be [downloaded](https://github.com/allejok96/jw-scripts/archive/master.zip) or cloned using git:
+
+    git clone https://github.com/allejok96/jw-scripts.git
+    cd jw-scripts
+
+For (potentially) stable versions, take a look at the [releases](https://github.com/allejok96/jw-scripts/releases) page.
+
+You may run the scripts directly or do a system wide installation:
 ```
-git clone https://github.com/allejok96/jw-scripts.git
-cd jw-scripts
 sudo python setup.py install
 ```
 
-For Raspberry Pi specific instructions and example services, see [[jwb-offline]] and [[jwb-offline-import]].
-
 ## Installation on Windows
 
-### Running directly
+### Portable installation
 
 1. Install Python from the Windows Store or from [here](https://www.python.org/downloads/windows/).
-1. Download [jw-scripts as a ZIP](https://github.com/allejok96/jw-scripts/archive/master.zip) and extract it.
+1. Download and extract jw-scripts.
+   - [Latest](https://github.com/allejok96/jw-scripts/archive/master.zip)
+   - [Releases](https://github.com/allejok96/jw-scripts/releases)
+1. Extract the ZIP.
 1. ~Download curl~ (needed?)
 1. Double click on `jwb-index-interactive.py`
 1. Type arguments, for example:
@@ -32,8 +38,9 @@ Note: in interactive mode you cannot use `>` to write output to a file.
 1. Create a folder anywhere e.g. `C:\JWB\`.
 1. Install [Python for Windows](https://www.python.org/downloads/windows/).
     - Make sure to check "Add Python to PATH" when installing.
-1. Download [jw-scripts as a ZIP](https://github.com/allejok96/jw-scripts/archive/master.zip).
-    - Extract it to your JWB folder.
+1. Download jw-scripts and extract it to your JWB folder.
+   - [Latest](https://github.com/allejok96/jw-scripts/archive/master.zip)
+   - [Releases](https://github.com/allejok96/jw-scripts/releases)
 1. Download [curl](https://curl.haxx.se/download.html).
     - Look for the Win64 binary waaay down at that page.
     - Extract it to your JWB folder.
