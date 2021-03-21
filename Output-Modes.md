@@ -40,7 +40,7 @@ It creates a directory structure containing symbolic links to the videos (assumi
 
 In Plex you have to add the JW video directory to "Other videos", and at the top of the screen select "Folder" view. You cannot let Plex index the directory of videos and auto-create collections, like it normally does, because it does not respect the way the videos are sorted, and it will just create a mess.
 
-With time, some categories like Featured Videos will become cluttered, since links to valid videos are not removed. Once in a while you can remove all links and do a re-index:
+With time, some categories like Featured Videos will become cluttered, since links to valid videos are not removed. Once in a while you can remove all links and do a re-index (see also [[Scheduling]]):
 
     jwb-index -m filesystem --clean-symlinks
 
