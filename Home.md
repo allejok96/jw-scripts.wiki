@@ -8,7 +8,7 @@
 * [[Output Modes]]
 
 #### Advanced features
-* [[Automatic cleanup]]
+* [[Disk usage limit]]
 * [[Scheduling]]
 
 #### Raspberry Pi tutorials
