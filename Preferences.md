@@ -14,6 +14,8 @@ You can apply extra options, like 360P quality, and only including videos since 
 
     jwb-index -Q 360 --since 2019-01-01 [options]
 
+See also [[Categories]].
+
 ## Destination
 
 Specify the directory you want to save you data to:
