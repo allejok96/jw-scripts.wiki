@@ -1,26 +1,27 @@
-Videos at jw.org are divided into sections or "categories". Every category has an unique code name that can be seen in the last part of the URL. The code names are also shown in the output of the script. The default category is `VideoOnDemand`. It is the top category of the Videos page at jw.org. There are other hidden categories.
+Videos at jw.org are divided into sections or "categories". Every category has an unique code name that can be seen in the last part of the URL. The default category is `VideoOnDemand`. It is the top category of the Videos page at jw.org. There are other hidden categories.
 
-If you want only the Children's videos:
+List the main categories, or the sub-categories of one of them:
+
+    jwb-index -C
+    jwb-index -C VODStudio
+
+To select a category for indexing use lower case `-c`. For example, index only the Children's videos:
 
     jwb-index -c VODChildren [options]
 
-Or if you want all Interviews plus all Morning worship:
+Or if you want multiple categories:
 
     jwb-index -c VODIntExp,VODPgmEvtMorningWorship [options]
 
 ## Hidden categories
 
-As you may remember, there was an audio only section at tv.jw.org. This category still exists in the API, even if it's not clearly seen on the website:
+As you may remember, there was an audio only section at tv.jw.org. This category still exists in the API, even if it's not clearly seen on the website. Checkout it out:
 
-    jwb-index -c Audio [options]
+    jwb-index -C Audio
 
-Another special category is the Features videos page:
-
-    jwb-index -c WebHomeSlider [options]
-
-The `LatestVideos` category has a shortcut:
-
-    jwb-index --latest [options]
+There are other special categories like:
+- `WebHomeSlider` - Featured videos page
+- `LatestVideos` - You can use `--latest` as a short hand for this.
 
 ## Excluding a category
 
