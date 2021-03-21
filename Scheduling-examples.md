@@ -38,7 +38,7 @@ Let's say we create a HTML structure of all videos:
 
     jwb-index -m html_tree
 
-To add the latest videos to the relevant pages, we can run this daily:
+To add the latest videos to the relevant *existing* pages, we can run this daily:
 
     jwb-index -m html_tree --update
 
