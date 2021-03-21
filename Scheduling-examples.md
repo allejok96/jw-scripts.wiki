@@ -2,7 +2,7 @@ Instead of indexing the whole video library of jw.org every time, you can do it 
 
 ### Filesystem mode
 
-Let's say you download some videos to your Plex collection, like this:
+Let's say you download some videos to your **Plex** collection, like this:
 
     jwb-index --download -m filesystem --since 2020-01-01
 
