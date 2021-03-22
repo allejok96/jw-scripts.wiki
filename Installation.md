@@ -8,13 +8,18 @@ Requirements:
 Latest version can be [downloaded](https://github.com/allejok96/jw-scripts/archive/master.zip) or cloned using git:
 
     git clone https://github.com/allejok96/jw-scripts.git
-    cd jw-scripts
 
 For (potentially) stable versions, take a look at the [releases](https://github.com/allejok96/jw-scripts/releases) page.
 
 You may run the scripts directly or do a system wide installation:
-```
+```sh
+# Portable usage
+cd jw-scripts
+python jwb-index ...
+
+# System wide installation (Unix)
 sudo python setup.py install
+jwb-index ...
 ```
 
 ## Installation on Windows
