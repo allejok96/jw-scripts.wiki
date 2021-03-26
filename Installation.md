@@ -1,7 +1,7 @@
 ## Installation on Linux
 
 Requirements:
-- python 3.4+
+- python 3.5+
 - curl (optionally use `--no-curl`)
 - python-setuptools (for system installation)
 
@@ -15,9 +15,10 @@ You may run the scripts directly or do a system wide installation:
 ```sh
 # Portable usage
 cd jw-scripts
-python jwb-index ...
+./jwb-index ...
 
 # System wide installation (Unix)
+cd jw-scripts
 sudo python setup.py install
 jwb-index ...
 ```
