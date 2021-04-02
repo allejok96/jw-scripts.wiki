@@ -6,7 +6,7 @@ Check the available languages codes:
 
 Pick your language. For Swedish, you'd specify:
 
-    jwb-index --lang Z [options]
+    jwb-index -l Z [options]
 
 ## Extra options
 
