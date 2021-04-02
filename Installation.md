@@ -2,62 +2,40 @@
 
 Requirements:
 - python 3.5+
-- curl (optionally use `--no-curl`)
-- python-setuptools (for system installation)
+- python-pip (for system installation)
 
-Latest version can be [downloaded](https://github.com/allejok96/jw-scripts/archive/master.zip) or cloned using git:
+For (potentially) stable versions, take a look at the [releases](https://github.com/allejok96/jw-scripts/releases) page. Latest version can be [downloaded](https://github.com/allejok96/jw-scripts/archive/master.zip) or cloned using git:
 
     git clone https://github.com/allejok96/jw-scripts.git
 
-For (potentially) stable versions, take a look at the [releases](https://github.com/allejok96/jw-scripts/releases) page.
+You can run the scripts directly or install them with pip:
 
-You may run the scripts directly or do a system wide installation:
 ```sh
-# Portable usage
+# System installation
 cd jw-scripts
-./jwb-index ...
+sudo pip install .
 
-# System wide installation (Unix)
-cd jw-scripts
-sudo python setup.py install
-jwb-index ...
+# Uninstallation
+pip uninstall jw-scripts
 ```
 
 ## Installation on Windows
 
-### Portable installation
+You can install Python from the Windows store, but it is recommended to use the version from python.org.
 
-1. Install Python from the Windows Store or from [here](https://www.python.org/downloads/windows/).
-1. Download and extract jw-scripts.
+1. Install [Python](https://www.python.org/downloads/windows/)
+   - Make sure to check "Add Python to PATH"
+   - Include *pip* in the installation (default)
+1. Download and extract jw-scripts
    - [Latest](https://github.com/allejok96/jw-scripts/archive/master.zip)
    - [Releases](https://github.com/allejok96/jw-scripts/releases)
-1. Extract the ZIP.
-1. ~Download curl~ (needed?)
-1. Double click on `jwb-index-interactive.py`
-1. Type arguments, for example:
-    - `--download --category VODChildren`
-
-Note: in interactive mode you cannot use `>` to write output to a file.
-
-### System installation
-
-1. Create a folder anywhere e.g. `C:\JWB\`.
-1. Install [Python for Windows](https://www.python.org/downloads/windows/).
-    - Make sure to check "Add Python to PATH" when installing.
-1. Download jw-scripts and extract it to your JWB folder.
-   - [Latest](https://github.com/allejok96/jw-scripts/archive/master.zip)
-   - [Releases](https://github.com/allejok96/jw-scripts/releases)
-1. Download [curl](https://curl.haxx.se/download.html).
-    - Look for the Win64 binary waaay down at that page.
-    - Extract it to your JWB folder.
-    - Rename it to curl.
-1. Open a command prompt and run:
-    - `cd C:\JWB\jwb-scripts-master`
-    - `python setup.py install`
-1. To use jwb-index you must specify the path to curl. For example:
-    - `jwb-index --download --category VODChildren --curl-path C:\JWB\curl\bin\curl.exe`
-
-Tested on Windows 10. Thanks to [@pattikay](https://github.com/pattikay). 
+1. Using directly
+   - Double click on `portable.bat`
+1. System installation
+   - Double click on `install.bat`
+   - Open a command prompt
+1. Type your `jwb-index` command
+1. To uninstall, run `pip uninstall jw-scripts` in a command prompt
 
 ## Installation on MacOS
 
