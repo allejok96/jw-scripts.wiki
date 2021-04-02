@@ -36,7 +36,7 @@ This can be used with **Plex**:
 
     jwb-index -m filesystem
 
-It creates a directory structure containing symbolic links to the videos (assuming the videos has been downloaded). Symbolic links are used to save disk space, since a video may appear in multiple categories. Your filesystem has to support symbolic links (see also [[NTFS compatibility]]).
+It creates a directory structure containing symbolic links to the videos (assuming the videos has been downloaded). Symbolic links are used to save disk space, since a video may appear in multiple categories. Your filesystem has to support symbolic links.
 
 In Plex you have to add the JW video directory to "Other videos", and at the top of the screen select "Folder" view. You cannot let Plex index the directory of videos and auto-create collections, like it normally does, because it does not respect the way the videos are sorted, and it will just create a mess.
 
@@ -46,14 +46,18 @@ With time, some categories like Featured Videos will become cluttered, since lin
 
 ## Printing to the terminal
 
-    jwb-index -m stdout
-
 This can be used in a script to pipe URL's to another program.
+
+    jwb-index -m stdout
 
 ## Running a program
 
-If you want to stream videos directly using VLC you could do something like:
-
-    jwb-index --latest --sort random -m run -- vlc --fullscreen
-
 This special output mode starts a program with the video links as arguments. It works similar to the Unix command `xargs` (but works on Windows too).
+
+If you want to stream the latest videos using VLC you could do something like:
+
+    jwb-index --latest -m run -- vlc --fullscreen
+
+Or why not play some music?
+
+    jwb-index -c AudioOriginalSongs,SJJChorus,SJJInstrumental --sort random -m run vlc
