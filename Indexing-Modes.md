@@ -1,6 +1,6 @@
-Output modes makes use of the downloaded files or the metadata collected from jw.org. There are a few output modes and you can see them all using:
+The metadata collected from jw.org may be indexed and outputed as one or more files, as a directory structure or send to standard out. To see all available modes:
 
-    jwb-index --help
+    jwb-index --mode help
 
 ### Sorting
 
@@ -10,7 +10,7 @@ Most output can be sorted. You can sort by date, name or random. If you want new
 
 ## Writing to a file
 
-Create a concatenated playlist of all videos in all indexed categories:
+Create a concatenated playlist of all videos:
 
     jwb-index -m m3u
 
@@ -18,7 +18,7 @@ Create a playlist for every category:
 
     jwb-index -m m3u_multi
 
-Create a browseable HTML structure:
+Create a browsable HTML structure:
 
     jwb-index -m html_tree
 
@@ -28,7 +28,7 @@ Normally, existing output files will be overwritten. If you want to extend them 
 
     jwb-index --append ...
 
-When using `--append` with `--sort=newest` it will actually _prepend_ the data.
+Note: When using `--append` with `--sort=newest` it will actually _prepend_ the data.
 
 ## Creating a directory structure
 
