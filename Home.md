@@ -5,7 +5,7 @@
 * [[Preferences]]
 * [[Categories]]
 * [[Downloading]]
-* [[Output Modes]]
+* [[Indexing Modes]]
 
 #### Advanced features
 * [[Disk usage limit]]
